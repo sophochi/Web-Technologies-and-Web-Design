@@ -1,5 +1,6 @@
 {
     "name": "jobly-web-project",
+    "description": "JOBLY startup job board",
     "version": "1.0.0",
     "private": true,
     "type": "module",
