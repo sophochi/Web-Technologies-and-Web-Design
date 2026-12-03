@@ -3,11 +3,14 @@
 .job-details { display: block; }
 
 .job-details__header {
+    width: 100%;
+    background: a.$color-blush;
+}
+.job-details__header-inner {
     @include a.responsive-grid(35px);
     @include a.page-padding;
     align-items: center;
     padding-block: 42px;
-    background: a.$color-blush;
 }
 .job-details__intro { @include a.responsive-col(4, 5, 8); display: grid; align-content: center; justify-items: start; gap: 20px; }
 .job-details__eyebrows { @include a.flex(row, center, flex-start, 8px, wrap); }
@@ -57,13 +60,13 @@
 .job-cta__reasons li { display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 6px 12px; background: a.$color-cream; border-radius: 999px; font-size: 12px; color: a.$color-wine; text-align: center; }
 
 @include a.tablet {
-    .job-details__header { min-height: 365px; padding-block: 40px; }
+    .job-details__header-inner { min-height: 365px; padding-block: 40px; }
     .job-details__visual { justify-self: end; }
     .job-details__content { padding-block: 40px 64px; }
     .job-cta__panel, .job-cta__reasons { padding: 16px; }
 }
 @include a.desktop {
-    .job-details__header { min-height: 400px; padding-block: 40px; }
+    .job-details__header-inner { min-height: 400px; padding-block: 40px; }
     .job-details__header h1 { max-width: 9ch; font-size: 70px; }
     .job-details__visual { width: min(100%, 360px); }
     .job-details__content { padding-block: 36px 64px; }
