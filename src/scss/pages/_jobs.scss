@@ -1,12 +1,16 @@
 @use '../abstracts' as a;
 
 .jobs-hero {
-    @include a.responsive-grid(25px);
-    @include a.page-padding;
-    align-items: center;
-    padding-block: 42px;
+    width: 100%;
     background: a.$color-wine;
     color: a.$color-cream;
+
+    &__inner {
+        @include a.responsive-grid(25px);
+        @include a.page-padding;
+        align-items: center;
+        padding-block: 42px;
+    }
 
     &__content { @include a.responsive-col(4, 5, 8); display: grid; gap: 14px; align-content: center; }
     &__eyebrow { justify-self: start; background: a.$color-orange; color: a.$color-wine; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
@@ -23,14 +27,12 @@
     .job-search button { min-height: 45px; min-width: 0; }
 
     @include a.tablet {
-        min-height: 335px;
-        padding-block: 40px;
+        &__inner { min-height: 335px; padding-block: 40px; }
         &__media img { aspect-ratio: 1.8; }
         &__stickers { display: grid; justify-items: end; }
     }
     @include a.desktop {
-        padding-block: 40px;
-        min-height: 350px;
+        &__inner { padding-block: 40px; min-height: 350px; }
         &__media img { aspect-ratio: 1.95; }
         &__stickers { margin-top: 8px; }
     }
