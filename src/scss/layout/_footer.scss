@@ -1,12 +1,16 @@
 @use '../abstracts' as a;
 
 .site-footer {
-    @include a.flex(row, center, space-between, 18px, wrap);
-    min-height: 96px;
-    padding-block: 24px;
-    @include a.page-padding;
+    width: 100%;
     background: a.$color-wine;
     color: a.$color-cream;
+
+    &__inner {
+        @include a.flex(row, center, space-between, 18px, wrap);
+        min-height: 96px;
+        padding-block: 24px;
+        @include a.page-padding;
+    }
 
     &__brand {
         @include a.flex(row, center, flex-start, 10px);
