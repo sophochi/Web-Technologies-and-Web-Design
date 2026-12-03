@@ -59,5 +59,7 @@
   "/topic10/ingredients": "/t10_ingredients",
   "/topic10/tags": "/t10_tags",
   "/topic10/favorites": "/t10_favorites",
-  "/topic10/tags/:id/recipes": "/t10_recipes?tagIds_like=:id"
+  "/topic10/tags/:id/recipes": "/t10_recipes?tagIds_like=:id",
+  "/topic9/companies/:id": "/t9_companies/:id",
+  "/topic9/applications/:id": "/t9_applications/:id"
 }
