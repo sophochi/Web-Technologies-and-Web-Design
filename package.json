@@ -16,8 +16,9 @@
         "build:vite": "npm run styles && npm run render && npm run validate:html && npm run lint && vite build && npm run verify:build",
         "preview": "npm run preview:vite",
         "preview:vite": "vite preview --host 0.0.0.0",
-        "check": "npm run build:vite",
-        "verify:build": "node scripts/verify-build.mjs"
+        "check": "npm run test:lab4 && npm run build:vite",
+        "verify:build": "node scripts/verify-build.mjs",
+        "test:lab4": "node --test tests/lab4-core.test.mjs"
     },
     "devDependencies": {
         "@babel/core": "^7.23.0",
