@@ -6,31 +6,32 @@
     <meta name="description" content="Browse curated startup roles and filter by role, location and work format.">
     <title>Startup jobs — JOBLY</title>
     <link rel="icon" href="./assets/icons/jobly-cat.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./assets/styles/main.css">
+    <link rel="stylesheet" href="/Web-Technologies-and-Web-Design/assets/styles/main.css">
 </head>
 <body>
 
-<header class="site-header">
-    <a class="site-header__brand" href="./index.html">
+<header class="site-header site-header--default">
+    <a class="site-header__brand" href="./index.html" aria-label="JOBLY — Home">
         <img class="site-header__logo" src="./assets/icons/jobly-cat.svg" alt="" width="32" height="32">
         <span class="site-header__name">JOBLY</span>
     </a>
 
-    <nav class="site-header__nav" aria-label="Main navigation">
-        <ul class="site-header__list">
-            <li class="site-header__item">
-                <a class="site-header__link" href="./jobs.html" data-i18n="nav.jobs">Find jobs</a>
-            </li>
-            <li class="site-header__item">
-                <a class="site-header__link" href="./jobs.html#company-filter" data-i18n="nav.companies">Companies</a>
-            </li>
-            <li class="site-header__item">
-                <a class="site-header__link" href="./index.html#about" data-i18n="nav.about">About</a>
-            </li>
-        </ul>
-    </nav>
+        <nav class="site-header__nav" aria-label="Main navigation">
+            <ul class="site-header__list">
+                <li class="site-header__item">
+                    <a class="site-header__link" href="./jobs.html" data-i18n="nav.jobs">Find jobs</a>
+                </li>
+                <li class="site-header__item">
+                    <a class="site-header__link" href="./jobs.html#company-filter" data-i18n="nav.companies">Companies</a>
+                </li>
+                <li class="site-header__item">
+                    <a class="site-header__link" href="./index.html#about" data-i18n="nav.about">About</a>
+                </li>
+            </ul>
+        </nav>
 
-    <button class="site-header__signin" type="button" data-i18n="actions.signIn">Sign in</button>
+            <button class="site-header__signin" type="button" data-i18n="actions.signIn">Sign in</button>
+
 </header>
 
 <main class="jobs-page">
@@ -53,6 +54,7 @@
             </form>
         </div>
 
+        <div class="jobs-hero__visual">
         <picture class="jobs-hero__media">
             <source
                 type="image/webp"
@@ -67,6 +69,12 @@
                 alt="Candidate holding a résumé during a job interview"
                 decoding="async">
         </picture>
+        <div class="jobs-hero__stickers" aria-hidden="true">
+            <span>Remote first</span>
+            <span>Small teams</span>
+            <span>Editor’s picks</span>
+        </div>
+        </div>
     </section>
 
     <section class="jobs-results" aria-labelledby="results-title">

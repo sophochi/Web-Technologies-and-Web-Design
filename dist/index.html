@@ -6,31 +6,32 @@
     <meta name="description" content="Find startup jobs in design, engineering and product.">
     <title>JOBLY — Startup jobs for curious humans</title>
     <link rel="icon" href="./assets/icons/jobly-cat.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./assets/styles/main.css">
+    <link rel="stylesheet" href="/Web-Technologies-and-Web-Design/assets/styles/main.css">
 </head>
 <body>
 
-<header class="site-header">
-    <a class="site-header__brand" href="./index.html">
+<header class="site-header site-header--default">
+    <a class="site-header__brand" href="./index.html" aria-label="JOBLY — Home">
         <img class="site-header__logo" src="./assets/icons/jobly-cat.svg" alt="" width="32" height="32">
         <span class="site-header__name">JOBLY</span>
     </a>
 
-    <nav class="site-header__nav" aria-label="Main navigation">
-        <ul class="site-header__list">
-            <li class="site-header__item">
-                <a class="site-header__link" href="./jobs.html" data-i18n="nav.jobs">Find jobs</a>
-            </li>
-            <li class="site-header__item">
-                <a class="site-header__link" href="./jobs.html#company-filter" data-i18n="nav.companies">Companies</a>
-            </li>
-            <li class="site-header__item">
-                <a class="site-header__link" href="./index.html#about" data-i18n="nav.about">About</a>
-            </li>
-        </ul>
-    </nav>
+        <nav class="site-header__nav" aria-label="Main navigation">
+            <ul class="site-header__list">
+                <li class="site-header__item">
+                    <a class="site-header__link" href="./jobs.html" data-i18n="nav.jobs">Find jobs</a>
+                </li>
+                <li class="site-header__item">
+                    <a class="site-header__link" href="./jobs.html#company-filter" data-i18n="nav.companies">Companies</a>
+                </li>
+                <li class="site-header__item">
+                    <a class="site-header__link" href="./index.html#about" data-i18n="nav.about">About</a>
+                </li>
+            </ul>
+        </nav>
 
-    <button class="site-header__signin" type="button" data-i18n="actions.signIn">Sign in</button>
+            <button class="site-header__signin" type="button" data-i18n="actions.signIn">Sign in</button>
+
 </header>
 
 <main class="home-page">
@@ -55,7 +56,9 @@
             </form>
         </div>
 
-        <picture class="hero__media">
+        <div class="hero__visual">
+            <span class="hero__sticker hero__sticker--top">Curated</span>
+            <picture class="hero__media">
             <source
                 type="image/webp"
                 srcset="./assets/images/home-hero-390.webp 390w, ./assets/images/home-hero-780.webp 780w"
@@ -68,7 +71,9 @@
                 height="520"
                 alt="Laptop beside a playful dog in a creative workspace"
                 decoding="async">
-        </picture>
+            </picture>
+            <span class="hero__sticker hero__sticker--bottom">Remote<br>friendly</span>
+        </div>
     </section>
 
     <section class="featured-jobs" aria-labelledby="featured-title">
@@ -131,7 +136,7 @@
                 </li>
 
                 <li class="featured-jobs__item">
-                    <article class="job-card job-card--default"
+                    <article class="job-card job-card--featured"
          itemscope
          itemtype="https://schema.org/JobPosting">
     <meta itemprop="datePosted" content="2026-11-05">
@@ -144,6 +149,8 @@
            itemtype="https://schema.org/Organization">
             <span itemprop="name">Rozetka</span>
         </p>
+
+            <span class="job-card__badge" data-i18n="jobs.featured">Featured</span>
 
         <h3 class="job-card__title" itemprop="title">Frontend Developer</h3>
     </header>
@@ -183,7 +190,7 @@
                 </li>
 
                 <li class="featured-jobs__item">
-                    <article class="job-card job-card--default"
+                    <article class="job-card job-card--featured"
          itemscope
          itemtype="https://schema.org/JobPosting">
     <meta itemprop="datePosted" content="2026-11-08">
@@ -196,6 +203,8 @@
            itemtype="https://schema.org/Organization">
             <span itemprop="name">Ruslan Baginskiy</span>
         </p>
+
+            <span class="job-card__badge" data-i18n="jobs.featured">Featured</span>
 
         <h3 class="job-card__title" itemprop="title">Product Manager</h3>
     </header>
