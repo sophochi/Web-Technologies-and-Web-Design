@@ -22,7 +22,8 @@ export default [
                 window: "readonly",
                 localStorage: "readonly",
                 fetch: "readonly",
-                URL: "readonly"
+                URL: "readonly",
+                URLSearchParams: "readonly"
             }
         },
 

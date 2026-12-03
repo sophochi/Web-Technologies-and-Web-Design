@@ -74,19 +74,16 @@
         </form>
 
         <header class="jobs-results__header">
-            <h2 id="results-title" data-i18n="jobs.results.title">128 roles this week</h2>
+            <h2 id="results-title">Startup roles</h2>
             <p data-i18n="jobs.results.text">Curated startup roles with clear filters and quick role previews.</p>
             <p><time datetime="2026-11-20" data-i18n="jobs.results.updated">Updated today</time></p>
         </header>
 
-        <ul id="job-list" class="jobs-results__list">
-            <% jobs.forEach((job) => { %>
-                <li class="jobs-results__item u-animate-slide">
-                    <%- include('../partials/job-card.ejs', { job }) %>
-                </li>
-            <% }); %>
-        </ul>
+        <p id="jobs-status" class="api-status" role="status" aria-live="polite">Loading available jobs…</p>
+        <ul id="job-list" class="jobs-results__list"></ul>
     </section>
 </main>
+
+<script type="module" src="../src/js/pages/jobs.js"></script>
 
 <%- include('../partials/footer.ejs') %>

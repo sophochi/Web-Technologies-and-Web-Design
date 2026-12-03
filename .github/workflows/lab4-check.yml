@@ -1,0 +1,26 @@
+name: Validate JOBLY Lab 4
+
+on:
+  push:
+    branches:
+      - lab4
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests, HTML validation, ESLint and Vite build
+        run: npm run check

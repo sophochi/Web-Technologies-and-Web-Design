@@ -5,28 +5,24 @@
 <%- include('../partials/header.ejs', { variant: 'details' }) %>
 
 <main class="job-details-page">
-    <article class="job-details" itemscope itemtype="https://schema.org/JobPosting">
-        <meta itemprop="datePosted" content="2026-11-01">
-        <meta itemprop="validThrough" content="2026-12-20T23:59">
-        <meta itemprop="employmentType" content="FULL_TIME">
-        <meta itemprop="jobLocationType" content="TELECOMMUTE">
+    <p id="details-status" class="api-status job-details__status" role="status" aria-live="polite">Loading role details…</p>
+    <article id="details-article" class="job-details" itemscope itemtype="https://schema.org/JobPosting" hidden>
+        <meta id="detail-date-posted" itemprop="datePosted" content="">
+        <meta id="detail-employment-type" itemprop="employmentType" content="">
+        <meta id="detail-remote-meta" content="">
 
         <header class="job-details__header u-animate-fade">
             <div class="job-details__header-inner">
             <div class="job-details__intro">
                 <div class="job-details__eyebrows">
                     <p class="job-details__company" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization">
-                        <span itemprop="name"><%= selectedJob.company %></span>
+                        <span id="detail-company-name" itemprop="name"></span>
                     </p>
-                    <span class="job-details__highlight">Featured</span>
-                    <span class="job-details__highlight job-details__highlight--orange">Magazine-like</span>
+                    <span id="detail-featured" class="job-details__highlight" hidden>Featured</span>
+                    <span class="job-details__highlight job-details__highlight--orange">Startup role</span>
                 </div>
-                <h1 itemprop="title" data-i18n="details.title"><%= selectedJob.title %></h1>
-                <ul class="job-details__tags u-mt-2">
-                    <li>Remote</li>
-                    <li>Full-time</li>
-                    <li>Senior</li>
-                </ul>
+                <h1 id="detail-title" itemprop="title">Loading role…</h1>
+                <ul id="detail-tags" class="job-details__tags u-mt-2"></ul>
             </div>
             <div class="job-details__visual">
                 <span class="job-details__sticker" aria-hidden="true">Find your role</span>
@@ -42,29 +38,17 @@
             <div class="job-details__sections">
                 <section class="job-details__section u-animate-slide" aria-labelledby="about-role-title">
                     <h2 id="about-role-title" data-i18n="details.about.title">About the role</h2>
-                    <p itemprop="description" data-i18n="details.about.text">
-                        You will shape calm, useful product experiences for a startup team and work closely with product and engineering from first sketch to shipped feature.
-                    </p>
+                    <p id="detail-description" itemprop="description"></p>
                 </section>
 
                 <section class="job-details__section u-animate-slide" aria-labelledby="responsibilities-title">
                     <h2 id="responsibilities-title" data-i18n="details.responsibilities.title">What you’ll do</h2>
-                    <ul>
-                        <li data-i18n="details.responsibilities.one">Design end-to-end product flows.</li>
-                        <li data-i18n="details.responsibilities.two">Grow a small, practical design system.</li>
-                        <li data-i18n="details.responsibilities.three">Prototype and test product ideas.</li>
-                        <li data-i18n="details.responsibilities.four">Partner with engineers during delivery.</li>
-                    </ul>
+                    <ul id="detail-responsibilities"></ul>
                 </section>
 
                 <section class="job-details__section u-animate-slide" aria-labelledby="requirements-title">
                     <h2 id="requirements-title" data-i18n="details.requirements.title">Requirements</h2>
-                    <ul class="job-details__skills">
-                        <li itemprop="skills">Figma</li>
-                        <li itemprop="skills">UI/UX</li>
-                        <li itemprop="skills">SaaS</li>
-                        <li itemprop="skills">Design systems</li>
-                    </ul>
+                    <ul id="detail-skills" class="job-details__skills"></ul>
                 </section>
             </div>
 
@@ -74,35 +58,31 @@
                     <h2 id="job-cta-title" data-i18n="details.cta.title">Make your move.</h2>
                     <dl>
                         <dt data-i18n="details.cta.salary">Salary</dt>
-                        <dd><%= selectedJob.salaryLabel %></dd>
+                        <dd id="detail-salary"></dd>
                         <dt data-i18n="details.cta.workMode">Work mode</dt>
-                        <dd><%= selectedJob.workMode %></dd>
-                        <dt data-i18n="details.cta.team">Team</dt>
-                        <dd>20–50 people</dd>
+                        <dd id="detail-work-mode"></dd>
+                        <dt>Location</dt>
+                        <dd id="detail-location"></dd>
                     </dl>
-                    <a href="./apply.html" data-i18n="actions.applyNow">Apply now</a>
+                    <a id="detail-apply" href="./apply.html?jobId=1" data-i18n="actions.applyNow">Apply now</a>
                 </div>
                 <section class="job-cta__reasons" aria-labelledby="reasons-title">
-                    <h3 id="reasons-title" data-i18n="details.reasons.title">Why this role stands out</h3>
-                    <ul>
-                        <li>Remote-friendly</li>
-                        <li>Small product team</li>
-                        <li>Direct impact</li>
-                        <li>Flexible schedule</li>
-                        <li>Growth opportunities</li>
-                    </ul>
+                    <h3 id="reasons-title">Role highlights</h3>
+                    <ul id="detail-highlights"></ul>
                 </section>
             </aside>
         </div>
         <div class="job-details__salary" itemprop="baseSalary" itemscope itemtype="https://schema.org/MonetaryAmount">
-            <meta itemprop="currency" content="USD">
+            <meta id="detail-currency" itemprop="currency" content="">
             <div itemprop="value" itemscope itemtype="https://schema.org/QuantitativeValue">
-                <meta itemprop="minValue" content="80000">
-                <meta itemprop="maxValue" content="120000">
+                <meta id="detail-salary-min" itemprop="minValue" content="">
+                <meta id="detail-salary-max" itemprop="maxValue" content="">
                 <meta itemprop="unitText" content="YEAR">
             </div>
         </div>
     </article>
 </main>
+
+<script type="module" src="../src/js/pages/job-details.js"></script>
 
 <%- include('../partials/footer.ejs') %>

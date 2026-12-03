@@ -51,21 +51,16 @@
     <section class="featured-jobs" aria-labelledby="featured-title">
         <p class="featured-jobs__eyebrow" data-i18n="home.featured.eyebrow">Featured this week</p>
         <h2 id="featured-title" data-i18n="home.featured.title">Good jobs, no doomscrolling.</h2>
-        <ul class="featured-jobs__list l-row u-mt-2">
-            <% jobs.forEach((job) => { %>
-                <li class="featured-jobs__item l-col--card u-animate-slide">
-                    <%- include('../partials/job-card.ejs', { job: { ...job, featured: true } }) %>
-                </li>
-            <% }); %>
-        </ul>
+        <p id="featured-status" class="api-status" role="status" aria-live="polite">Loading featured jobs…</p>
+        <ul id="featured-job-list" class="featured-jobs__list l-row u-mt-2"></ul>
     </section>
 
     <section class="role-browser" aria-labelledby="roles-title">
         <p class="role-browser__eyebrow" data-i18n="home.roles.eyebrow">Explore</p>
         <h2 id="roles-title" data-i18n="home.roles.title">Browse by role</h2>
         <ul class="role-browser__list">
-            <li><a href="./jobs.html?role=design">Design <span>18 roles</span></a></li>
-            <li><a href="./jobs.html?role=product">Product <span>12 roles</span></a></li>
+            <li><a href="./jobs.html?role=design">Design <span data-job-category-count="Design">Loading…</span></a></li>
+            <li><a href="./jobs.html?role=product">Product <span data-job-category-count="Product">Loading…</span></a></li>
         </ul>
     </section>
 
@@ -76,5 +71,7 @@
         </p>
     </section>
 </main>
+
+<script type="module" src="../src/js/pages/home.js"></script>
 
 <%- include('../partials/footer.ejs') %>

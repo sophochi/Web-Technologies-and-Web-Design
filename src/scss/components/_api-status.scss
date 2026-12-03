@@ -1,0 +1,23 @@
+@use '../abstracts' as a;
+
+// Accessible loading/error states for JSON API content.
+.api-status {
+    padding: 16px 20px;
+    border: 1px solid a.$color-border;
+    border-radius: a.$radius-card;
+    background: a.$color-white;
+    color: a.$color-wine;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.api-status[hidden],
+.job-details[hidden],
+.job-details__highlight[hidden] {
+    display: none !important;
+}
+
+.job-details__status {
+    max-width: 1200px;
+    margin: 24px auto;
+}
