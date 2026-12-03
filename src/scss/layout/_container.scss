@@ -1,12 +1,26 @@
 @use '../abstracts' as a;
 
+// Page backgrounds can span the viewport. Content is centered separately.
 .home-page,
 .jobs-page,
-.job-details-page,
+.job-details-page {
+    width: 100%;
+    min-width: 0;
+}
+
+// These areas contain the responsive page grid, not the full-width background.
 .apply-layout,
-.apply-hero,
-.site-header,
-.site-footer {
+.featured-jobs,
+.role-browser,
+.about,
+.jobs-results,
+.job-details__content,
+.hero__inner,
+.jobs-hero__inner,
+.job-details__header-inner,
+.apply-hero__content,
+.site-header__inner,
+.site-footer__inner {
     @include a.grid-container(a.$container, 0);
     min-width: 0;
 }
