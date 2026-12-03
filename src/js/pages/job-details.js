@@ -92,8 +92,7 @@ export function renderJobDetails(job)
         }
         else
         {
-            remoteMeta.removeAttribute('itemprop');
-            remoteMeta.removeAttribute('content');
+            remoteMeta.remove();
         }
     }
 

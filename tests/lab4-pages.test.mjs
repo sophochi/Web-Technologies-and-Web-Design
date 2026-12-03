@@ -35,6 +35,11 @@ class FakeElement
     {
         delete this.attributes[key];
     }
+
+    remove()
+    {
+        this.removed = true;
+    }
 }
 
 test('All three EJS pages reference their API entry points', async () =>
@@ -125,7 +130,7 @@ test('renderJobDetails maps API fields and job ID into the DOM', () =>
     assert.equal(elements.get('detail-salary').textContent, '$58k–82k');
     assert.equal(elements.get('detail-apply').href, './apply.html?jobId=8');
     assert.equal(elements.get('detail-featured').hidden, true);
-    assert.equal(elements.get('detail-remote-meta').attributes.itemprop, undefined);
+    assert.equal(elements.get('detail-remote-meta').removed, true);
     assert.equal(elements.get('detail-responsibilities').children[0].children.length, 2);
     assert.equal(elements.get('detail-skills').children[0].children.length, 2);
     assert.equal(elements.get('detail-salary-min').attributes.content, '58000');
