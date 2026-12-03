@@ -4,14 +4,15 @@
 .job-search button,
 .filters > button,
 .job-card__link,
-.job-cta > a,
+.job-cta__panel > a,
+.application-summary__view,
+.application-summary__save,
 .application-form button,
 .role-browser a {
     @include a.button-base;
 }
 
 .site-header__signin,
-.job-cta > a,
 .application-form button {
     color: a.$color-cream;
     background: a.$color-wine;
@@ -33,12 +34,14 @@
 }
 
 .site-header__signin:hover,
-.job-cta > a:hover,
 .application-form button:hover {
-    background: a.tint(a.$color-wine, 8%);
+    background: a.mix-colors(a.$color-white, a.$color-wine, 8%);
 }
 
 .job-search button:hover,
 .filters > button:hover {
     background: a.tint(a.$color-pink, 10%);
 }
+
+button:disabled { cursor: not-allowed; }
+button:disabled:hover { transform: none; }

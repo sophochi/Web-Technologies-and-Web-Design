@@ -5,7 +5,7 @@
 <%- include('../partials/header.ejs') %>
 
 <main class="home-page">
-    <section class="hero" aria-labelledby="home-title">
+    <section class="hero u-animate-fade" aria-labelledby="home-title">
         <div class="hero__content">
             <p class="hero__eyebrow" data-i18n="home.hero.eyebrow">Curated startup roles</p>
             <h1 id="home-title" class="hero__title" data-i18n="home.hero.title">Find work that feels right.</h1>
@@ -15,11 +15,11 @@
 
             <form class="job-search" action="./jobs.html" method="get" role="search">
                 <div class="job-search__field">
-                    <label for="home-role" data-i18n="search.roleLabel">Role or skill</label>
+                    <label class="u-visually-hidden" for="home-role" data-i18n="search.roleLabel">Role or skill</label>
                     <input id="home-role" name="role" type="search" placeholder="Role or skill" data-i18n-placeholder="search.rolePlaceholder">
                 </div>
                 <div class="job-search__field">
-                    <label for="home-location" data-i18n="search.locationLabel">Location</label>
+                    <label class="u-visually-hidden" for="home-location" data-i18n="search.locationLabel">Location</label>
                     <input id="home-location" name="location" type="search" placeholder="Location" data-i18n-placeholder="search.locationPlaceholder">
                 </div>
                 <button class="job-search__submit" type="submit" data-i18n="actions.searchJobs">Search jobs</button>
@@ -27,31 +27,31 @@
         </div>
 
         <div class="hero__visual">
-            <span class="hero__sticker hero__sticker--top">Curated</span>
+            <span class="hero__sticker hero__sticker--top u-animate-appear u-hide-mobile" aria-hidden="true">Curated</span>
             <picture class="hero__media">
             <source
                 type="image/webp"
-                srcset="./assets/images/home-hero-390.webp 390w, ./assets/images/home-hero-780.webp 780w"
-                sizes="(max-width: 767px) 100vw, 520px">
+                srcset="/assets/images/home-hero-390.webp 390w, /assets/images/home-hero-780.webp 780w"
+                sizes="(max-width: 767px) calc(100vw - 48px), 360px">
             <img
-                src="./assets/images/home-hero-780.jpg"
-                srcset="./assets/images/home-hero-390.jpg 390w, ./assets/images/home-hero-780.jpg 780w"
-                sizes="(max-width: 767px) 100vw, 520px"
+                src="/assets/images/home-hero-780.jpg"
+                srcset="/assets/images/home-hero-390.jpg 390w, /assets/images/home-hero-780.jpg 780w"
+                sizes="(max-width: 767px) calc(100vw - 48px), 360px"
                 width="780"
                 height="520"
                 alt="Laptop beside a playful dog in a creative workspace"
                 decoding="async">
             </picture>
-            <span class="hero__sticker hero__sticker--bottom">Remote<br>friendly</span>
+            <span class="hero__sticker hero__sticker--bottom u-animate-appear" aria-hidden="true">Remote<br>friendly</span>
         </div>
     </section>
 
     <section class="featured-jobs" aria-labelledby="featured-title">
         <p class="featured-jobs__eyebrow" data-i18n="home.featured.eyebrow">Featured this week</p>
         <h2 id="featured-title" data-i18n="home.featured.title">Good jobs, no doomscrolling.</h2>
-        <ul class="featured-jobs__list">
+        <ul class="featured-jobs__list l-row u-mt-2">
             <% jobs.forEach((job) => { %>
-                <li class="featured-jobs__item">
+                <li class="featured-jobs__item l-col--card u-animate-slide">
                     <%- include('../partials/job-card.ejs', { job: { ...job, featured: true } }) %>
                 </li>
             <% }); %>

@@ -5,19 +5,19 @@
 <%- include('../partials/header.ejs') %>
 
 <main class="jobs-page">
-    <section class="jobs-hero" aria-labelledby="jobs-title">
+    <section class="jobs-hero u-animate-fade" aria-labelledby="jobs-title">
         <div class="jobs-hero__content">
             <p class="jobs-hero__eyebrow" data-i18n="jobs.hero.eyebrow">Startup jobs</p>
             <h1 id="jobs-title" data-i18n="jobs.hero.title">Startup jobs</h1>
             <p data-i18n="jobs.hero.text">Hand-picked roles from small, ambitious tech teams.</p>
 
-            <form class="job-search" action="./jobs.html" method="get" role="search">
+            <form class="job-search u-mt-2" action="./jobs.html" method="get" role="search">
                 <div class="job-search__field">
-                    <label for="jobs-role" data-i18n="search.roleLabel">Search by role or company</label>
+                    <label class="u-visually-hidden" for="jobs-role" data-i18n="search.roleLabel">Search by role or company</label>
                     <input id="jobs-role" name="query" type="search" placeholder="Search by role or company" data-i18n-placeholder="search.jobsPlaceholder">
                 </div>
                 <div class="job-search__field">
-                    <label for="jobs-location" data-i18n="search.locationLabel">Location</label>
+                    <label class="u-visually-hidden" for="jobs-location" data-i18n="search.locationLabel">Location</label>
                     <input id="jobs-location" name="location" type="search" placeholder="Location" data-i18n-placeholder="search.locationPlaceholder">
                 </div>
                 <button type="submit" data-i18n="actions.search">Search</button>
@@ -28,18 +28,18 @@
         <picture class="jobs-hero__media">
             <source
                 type="image/webp"
-                srcset="./assets/images/jobs-hero-240.webp 240w, ./assets/images/jobs-hero-480.webp 480w"
-                sizes="(max-width: 767px) 100vw, 360px">
+                srcset="/assets/images/jobs-hero-240.webp 240w, /assets/images/jobs-hero-480.webp 480w"
+                sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1279px) 35vw, 420px">
             <img
-                src="./assets/images/jobs-hero-480.jpg"
-                srcset="./assets/images/jobs-hero-240.jpg 240w, ./assets/images/jobs-hero-480.jpg 480w"
-                sizes="(max-width: 767px) 100vw, 360px"
+                src="/assets/images/jobs-hero-480.jpg"
+                srcset="/assets/images/jobs-hero-240.jpg 240w, /assets/images/jobs-hero-480.jpg 480w"
+                sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1279px) 35vw, 420px"
                 width="480"
                 height="320"
                 alt="Candidate holding a résumé during a job interview"
                 decoding="async">
         </picture>
-        <div class="jobs-hero__stickers" aria-hidden="true">
+        <div class="jobs-hero__stickers u-animate-appear" aria-hidden="true">
             <span>Remote first</span>
             <span>Small teams</span>
             <span>Editor’s picks</span>
@@ -79,7 +79,7 @@
 
         <ul id="job-list" class="jobs-results__list">
             <% jobs.forEach((job) => { %>
-                <li class="jobs-results__item">
+                <li class="jobs-results__item u-animate-slide">
                     <%- include('../partials/job-card.ejs', { job }) %>
                 </li>
             <% }); %>

@@ -11,7 +11,7 @@
 }
 
 @mixin container($max-width: v.$container, $padding: v.$space-4) {
-    width: min(100%, calc(#{$max-width} + (#{$padding} * 2)));
+    width: min(100%, #{$max-width});
     margin-inline: auto;
     padding-inline: $padding;
 }
@@ -25,7 +25,8 @@
 }
 
 @mixin focus-ring {
-    outline: 3px solid rgb(244 154 177 / 45%);
+    outline: 2px solid v.$color-wine;
+    box-shadow: 0 0 0 4px v.$color-white;
     outline-offset: 3px;
 }
 
@@ -62,12 +63,31 @@
     }
 }
 
+@mixin mobile {
+    @media (min-width: v.$mobile-min) {
+        @content;
+    }
+}
+
+@mixin visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 // Custom grid mixins required for the 12-point bonus.
 @mixin grid-container($max-width: v.$container, $padding: v.$space-4) {
     @include container($max-width, $padding);
 }
 
-@mixin grid-row($columns: 4, $gutter: 16px, $row-gap: $gutter) {
+@mixin grid-row($columns: v.$grid-columns-mobile, $gutter: v.$gutter-mobile, $row-gap: $gutter) {
     display: grid;
     grid-template-columns: repeat($columns, minmax(0, 1fr));
     column-gap: $gutter;
@@ -80,4 +100,28 @@
     } @else {
         grid-column: #{$start} / span $span;
     }
+}
+
+// Mobile-first layout: 4 / 8 / 12 columns; gutters are real CSS gaps.
+@mixin responsive-grid($row-gap: v.$space-6) {
+    @include grid-row(v.$grid-columns-mobile, v.$gutter-mobile, $row-gap);
+    @include tablet {
+        @include grid-row(v.$grid-columns-tablet, v.$gutter-tablet, $row-gap);
+    }
+    @include desktop {
+        @include grid-row(v.$grid-columns-desktop, v.$gutter-desktop, $row-gap);
+    }
+}
+
+@mixin responsive-col($mobile: 4, $tablet: 8, $desktop: 12) {
+    min-width: 0;
+    @include grid-col($mobile);
+    @include tablet { @include grid-col($tablet); }
+    @include desktop { @include grid-col($desktop); }
+}
+
+@mixin page-padding {
+    padding-inline: v.$padding-mobile;
+    @include tablet { padding-inline: v.$padding-tablet; }
+    @include desktop { padding-inline: v.$padding-desktop; }
 }

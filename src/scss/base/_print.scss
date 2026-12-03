@@ -1,37 +1,43 @@
+@page { margin: 15mm; }
+
 @media print {
-    *,
-    *::before,
-    *::after {
+
+    *, *::before, *::after {
+        color: #000 !important;
+        background: transparent !important;
         box-shadow: none !important;
         text-shadow: none !important;
         animation: none !important;
         transition: none !important;
     }
-
-    body {
-        color: #000;
-        background: #fff;
-        font-size: 11pt;
+    html, body { min-width: 0; font-size: 11pt; }
+    .site-header, .site-footer, .job-search, .filters,
+    .hero__visual, .jobs-hero__visual, .job-details__visual,
+    .apply-hero__media, .apply-hero::after,
+    .job-card__link, .job-cta__panel > a,
+    .application-summary__view, .application-summary__save,
+    .application-form button { display: none !important; }
+    .hero, .jobs-hero, .job-details__header, .job-details__content,
+    .apply-layout, .featured-jobs__list, .application-form {
+        display: block !important;
+        min-height: 0 !important;
+        padding: 0 !important;
     }
-
-    .site-header__nav,
-    .site-header__signin,
-    .job-search,
-    .filters,
-    .job-card__link,
-    .job-cta > a,
-    .application-form button {
-        display: none !important;
-    }
-
-    a[href]::after {
-        content: ' (' attr(href) ')';
-        font-size: 9pt;
-    }
-
-    article,
-    section,
-    .job-card {
+    .apply-hero { min-height: 0 !important; overflow: visible !important; }
+    .apply-hero__content, .featured-jobs, .jobs-results { padding: 0 !important; }
+    h1 { font-size: 24pt !important; max-width: none !important; }
+    h2 { font-size: 17pt !important; }
+    h3 { font-size: 13pt !important; }
+    h1, h2, h3 { break-after: avoid; }
+    .job-card, .job-details__section, .job-cta__panel, .job-cta__reasons,
+    .application-summary, .apply-sidebar__note {
         break-inside: avoid;
+        min-height: 0 !important;
+        margin-block: 8pt;
+        padding: 8pt !important;
+        border: 1px solid #888;
     }
+    .job-card { height: auto; }
+    .role-browser { display: none !important; }
+    .application-form__field { margin-bottom: 8pt; }
 }

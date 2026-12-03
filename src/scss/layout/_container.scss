@@ -4,23 +4,9 @@
 .jobs-page,
 .job-details-page,
 .apply-layout,
-.apply-hero {
-    width: min(100%, a.$container);
-    margin-inline: auto;
-}
-
-.home-page,
-.jobs-page,
-.job-details-page,
-.apply-layout {
+.apply-hero,
+.site-header,
+.site-footer {
+    @include a.grid-container(a.$container, 0);
     min-width: 0;
-}
-
-@include a.tablet {
-    .home-page,
-    .jobs-page,
-    .job-details-page,
-    .apply-layout {
-        padding-inline: 0;
-    }
 }

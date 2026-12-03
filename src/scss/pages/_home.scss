@@ -1,110 +1,109 @@
 @use '../abstracts' as a;
 
 .hero {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 30px;
+    @include a.responsive-grid(32px);
+    @include a.page-padding;
     align-items: center;
-    padding: 40px 24px;
+    padding-block: 36px 52px;
     background: a.$color-blush;
-    min-height: 0;
 
-    &__content { display: grid; align-content: center; justify-items: start; gap: 15px; min-width: 0; }
+    &__content {
+        @include a.responsive-col(4, 4, 7);
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        gap: 15px;
+    }
     &__eyebrow {
-        display: inline-block;
         padding: 7px 12px;
         background: a.$color-orange;
-        border-radius: 999px;
-        font-size: 12px;
-        line-height: 1.2;
-        font-weight: 700;
+        border-radius: a.$radius-button;
+        @include a.type(a.$font-body, 12, 1.2, 700, .02em);
         text-transform: uppercase;
-        letter-spacing: 0.02em;
     }
     &__title {
-        max-width: 9ch;
-        font-size: clamp(44px, 8.5vw, 86px);
-        line-height: 0.96;
+        max-width: 10ch;
+        font-size: clamp(32px, 8.5vw, 76px);
+        line-height: .95;
         font-weight: 800;
-        letter-spacing: -0.045em;
+        letter-spacing: -.04em;
         text-transform: uppercase;
-        text-wrap: balance;
     }
-    &__text { max-width: 65ch; color: a.$color-graphite; font-size: 15px; }
-    &__visual { position: relative; justify-self: center; width: min(100%, 480px); }
-    &__media { display: block; width: 100%; }
-    &__media img { width: 100%; aspect-ratio: 0.93; object-fit: cover; object-position: center; border-radius: 18px; }
+    &__text { max-width: 65ch; color: a.$color-graphite; font-size: a.rem(14); }
+    &__visual {
+        @include a.responsive-col(4, 4, 5);
+        position: relative;
+        justify-self: center;
+        width: min(100%, 360px);
+        margin-block: 18px;
+    }
+    &__media img {
+        width: 100%;
+        aspect-ratio: 1 / 1.12;
+        object-fit: cover;
+        border-radius: a.$radius-card;
+    }
     &__sticker {
         position: absolute;
-        z-index: 2;
+        z-index: 1;
         padding: 7px 13px;
-        font-weight: 750;
-        font-size: 12px;
+        font-size: a.rem(12);
+        font-weight: 700;
         line-height: 1.1;
         color: a.$color-wine;
+        border-radius: 4px;
         text-align: center;
         text-transform: uppercase;
-        box-shadow: 0 3px 10px rgb(69 40 41 / 5%);
-        &--top { top: -28px; right: 0; background: a.$color-orange; }
-        &--bottom { bottom: -28px; right: 0; background: a.$color-pink; }
+        &--top { top: -20px; right: 0; background: a.$color-orange; }
+        &--bottom { bottom: -20px; right: 0; background: a.$color-pink; }
     }
     .job-search {
         width: 100%;
+        max-width: 680px;
         padding: 10px;
         background: a.$color-white;
         border-radius: 13px;
-        gap: 10px;
-        &__field { gap: 0; }
-        label { @include a.type(a.$font-body, 13px, 1.2, 650); position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-        input { background: a.$color-white; min-height: 42px; border: 1px solid a.$color-border; }
-        button { color: a.$color-cream; background: a.$color-wine; min-height: 42px; white-space: nowrap; }
+        button { color: a.$color-cream; background: a.$color-wine; white-space: nowrap; }
+        button:hover { background: a.tint(a.$color-wine, 8%); }
     }
-
+    @include a.mobile { padding-block: 40px 52px; }
     @include a.tablet {
-        grid-template-columns: minmax(0,1.3fr) minmax(0,0.85fr);
-        gap: 35px;
-        padding: 50px 48px;
-        min-height: 560px;
-        &__visual { justify-self: end; width: min(100%, 320px); }
+        padding-block: 44px;
+        &__title { font-size: clamp(38px, 6vw, 64px); }
+        &__visual { justify-self: end; }
     }
     @include a.desktop {
-        min-height: 610px;
-        padding: 64px 72px;
-        grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
-        column-gap: 70px;
-        &__title { font-size: clamp(66px, 5.5vw, 88px); }
-        &__visual { width: min(100%, 395px); margin-right: 8px; }
-        .job-search { max-width: 700px; }
+        min-height: 540px;
+        padding-block: 48px;
+        &__title { font-size: 76px; }
+        &__media img { height: 390px; aspect-ratio: auto; }
     }
 }
 
 .featured-jobs {
+    @include a.page-padding;
     display: grid;
-    gap: 15px;
-    padding: 44px 24px 54px;
-
-    &__eyebrow { color: a.$color-wine; font-size: 12px; font-weight: 650; letter-spacing: 0.035em; text-transform: uppercase; }
-    h2 { max-width: none; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; }
-    &__list { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 8px; list-style: none; }
-    &__item { min-width: 0; }
-    .job-card { box-shadow: none; min-height: 180px; }
+    gap: 12px;
+    padding-block: 36px 48px;
+    &__eyebrow { @include a.type(a.$font-body, 12, 1.3, 650, .035em); text-transform: uppercase; }
+    h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; }
+    &__list { list-style: none; }
+    .job-card { box-shadow: none; min-height: 160px; padding: 16px 18px; }
     .job-card__tags, .job-card__location { display: none; }
-
-    @include a.tablet {
-        padding: 50px 48px 64px;
-        &__list { grid-template-columns: repeat(3, minmax(0,1fr)); }
-        .job-card { padding: 18px 20px; }
-    }
-    @include a.desktop { padding-inline: 72px; }
 }
 
-// These Lab 2 sections remain accessible via the About link, but are not
-// shown in the default desktop Figma layout.
-.role-browser, .about { display: grid; gap: 16px; padding: 32px 24px; }
-.role-browser__list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; list-style: none; }
+.role-browser, .about {
+    @include a.page-padding;
+    display: grid;
+    gap: 16px;
+    padding-block: 32px;
+}
+.role-browser__list {
+    @include a.grid-row(2, 15px);
+    list-style: none;
+}
 .role-browser__list a { justify-content: center; min-height: 100px; background: a.$color-white; }
-
 @include a.tablet {
     .role-browser, .about { display: none; }
-    .about:target { display: grid; padding: 24px 48px; }
+    .about:target { display: grid; }
 }

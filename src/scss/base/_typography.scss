@@ -1,7 +1,5 @@
 @use '../abstracts' as a;
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-
 h1,
 h2,
 h3 {
@@ -9,6 +7,7 @@ h3 {
     font-family: a.$font-heading;
     font-weight: 700;
     text-wrap: balance;
+    overflow-wrap: break-word;
 }
 
 h1 {

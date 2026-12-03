@@ -2,6 +2,8 @@
 @use 'sass:math';
 
 @function rem($px, $base: 16) {
+    @if math.unit($px) == "px" { $px: math.div($px, 1px); }
+    @if math.unit($base) == "px" { $base: math.div($base, 1px); }
     @return math.div($px, $base) * 1rem;
 }
 

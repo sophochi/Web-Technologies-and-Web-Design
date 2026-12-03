@@ -12,9 +12,10 @@ body {
     @include a.type(a.$font-body, 16px, 1.5, 400);
 }
 
-a {
-    color: inherit;
-}
+a { color: inherit; }
+
+:focus-visible { @include a.focus-ring; }
+
 
 main {
     display: block;

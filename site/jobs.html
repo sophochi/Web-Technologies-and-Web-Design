@@ -5,21 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Browse curated startup roles and filter by role, location and work format.">
     <title>Startup jobs — JOBLY</title>
-    <link rel="icon" href="./assets/icons/jobly-cat.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/icons/jobly-cat.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/styles/main.css">
 </head>
 <body>
 
 <header class="site-header site-header--default">
     <a class="site-header__brand" href="./index.html" aria-label="JOBLY — Home">
-        <img class="site-header__logo" src="./assets/icons/jobly-cat.svg" alt="" width="32" height="32">
+        <img class="site-header__logo" src="/assets/icons/jobly-cat.svg" alt="" width="32" height="32">
         <span class="site-header__name">JOBLY</span>
     </a>
 
         <nav class="site-header__nav" aria-label="Main navigation">
             <ul class="site-header__list">
                 <li class="site-header__item">
-                    <a class="site-header__link" href="./jobs.html" data-i18n="nav.jobs">Find jobs</a>
+
+                        <a class="site-header__link" href="./jobs.html" data-i18n="nav.jobs">Find jobs</a>
+
                 </li>
                 <li class="site-header__item">
                     <a class="site-header__link" href="./jobs.html#company-filter" data-i18n="nav.companies">Companies</a>
@@ -30,24 +32,24 @@
             </ul>
         </nav>
 
-            <button class="site-header__signin" type="button" data-i18n="actions.signIn">Sign in</button>
+            <button class="site-header__signin" type="button" disabled data-i18n="actions.signIn">Sign in</button>
 
 </header>
 
 <main class="jobs-page">
-    <section class="jobs-hero" aria-labelledby="jobs-title">
+    <section class="jobs-hero u-animate-fade" aria-labelledby="jobs-title">
         <div class="jobs-hero__content">
             <p class="jobs-hero__eyebrow" data-i18n="jobs.hero.eyebrow">Startup jobs</p>
             <h1 id="jobs-title" data-i18n="jobs.hero.title">Startup jobs</h1>
             <p data-i18n="jobs.hero.text">Hand-picked roles from small, ambitious tech teams.</p>
 
-            <form class="job-search" action="./jobs.html" method="get" role="search">
+            <form class="job-search u-mt-2" action="./jobs.html" method="get" role="search">
                 <div class="job-search__field">
-                    <label for="jobs-role" data-i18n="search.roleLabel">Search by role or company</label>
+                    <label class="u-visually-hidden" for="jobs-role" data-i18n="search.roleLabel">Search by role or company</label>
                     <input id="jobs-role" name="query" type="search" placeholder="Search by role or company" data-i18n-placeholder="search.jobsPlaceholder">
                 </div>
                 <div class="job-search__field">
-                    <label for="jobs-location" data-i18n="search.locationLabel">Location</label>
+                    <label class="u-visually-hidden" for="jobs-location" data-i18n="search.locationLabel">Location</label>
                     <input id="jobs-location" name="location" type="search" placeholder="Location" data-i18n-placeholder="search.locationPlaceholder">
                 </div>
                 <button type="submit" data-i18n="actions.search">Search</button>
@@ -58,18 +60,18 @@
         <picture class="jobs-hero__media">
             <source
                 type="image/webp"
-                srcset="./assets/images/jobs-hero-240.webp 240w, ./assets/images/jobs-hero-480.webp 480w"
-                sizes="(max-width: 767px) 100vw, 360px">
+                srcset="/assets/images/jobs-hero-240.webp 240w, /assets/images/jobs-hero-480.webp 480w"
+                sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1279px) 35vw, 420px">
             <img
-                src="./assets/images/jobs-hero-480.jpg"
-                srcset="./assets/images/jobs-hero-240.jpg 240w, ./assets/images/jobs-hero-480.jpg 480w"
-                sizes="(max-width: 767px) 100vw, 360px"
+                src="/assets/images/jobs-hero-480.jpg"
+                srcset="/assets/images/jobs-hero-240.jpg 240w, /assets/images/jobs-hero-480.jpg 480w"
+                sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1279px) 35vw, 420px"
                 width="480"
                 height="320"
                 alt="Candidate holding a résumé during a job interview"
                 decoding="async">
         </picture>
-        <div class="jobs-hero__stickers" aria-hidden="true">
+        <div class="jobs-hero__stickers u-animate-appear" aria-hidden="true">
             <span>Remote first</span>
             <span>Small teams</span>
             <span>Editor’s picks</span>
@@ -109,7 +111,7 @@
 
         <ul id="job-list" class="jobs-results__list">
 
-                <li class="jobs-results__item">
+                <li class="jobs-results__item u-animate-slide">
                     <article class="job-card job-card--featured"
          itemscope
          itemtype="https://schema.org/JobPosting">
@@ -163,7 +165,7 @@
 </article>
                 </li>
 
-                <li class="jobs-results__item">
+                <li class="jobs-results__item u-animate-slide">
                     <article class="job-card job-card--default"
          itemscope
          itemtype="https://schema.org/JobPosting">
@@ -215,7 +217,7 @@
 </article>
                 </li>
 
-                <li class="jobs-results__item">
+                <li class="jobs-results__item u-animate-slide">
                     <article class="job-card job-card--default"
          itemscope
          itemtype="https://schema.org/JobPosting">
@@ -273,11 +275,12 @@
 
 <footer class="site-footer">
     <a class="site-footer__brand" href="./index.html">
-        <img class="site-footer__logo" src="./assets/icons/jobly-cat.svg" alt="" width="28" height="28">
+        <img class="site-footer__logo" src="/assets/icons/jobly-cat.svg" alt="" width="28" height="28">
         <span>JOBLY</span>
     </a>
-    <p class="site-footer__tagline" data-i18n="footer.tagline">Jobs for curious humans.</p>
+    <p class="site-footer__tagline u-hidden" data-i18n="footer.tagline">Jobs for curious humans.</p>
     <p class="site-footer__copyright">© 2026 Korolova Sophia</p>
 </footer>
 </body>
 </html>
+

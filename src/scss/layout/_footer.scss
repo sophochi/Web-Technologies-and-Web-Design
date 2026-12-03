@@ -2,10 +2,9 @@
 
 .site-footer {
     @include a.flex(row, center, space-between, 18px, wrap);
-    width: min(100%, a.$container);
-    margin: 0 auto;
     min-height: 96px;
-    padding: 24px;
+    padding-block: 24px;
+    @include a.page-padding;
     background: a.$color-wine;
     color: a.$color-cream;
 
@@ -17,9 +16,7 @@
         font-size: 18px;
     }
     &__logo { width: 27px; height: 27px; filter: brightness(0) invert(1); }
-    &__tagline { display: none; }
     &__copyright { color: rgb(243 232 223 / 80%); font-size: 13px; }
 
-    @include a.tablet { padding-inline: 48px; }
-    @include a.desktop { padding-inline: 72px; }
+
 }

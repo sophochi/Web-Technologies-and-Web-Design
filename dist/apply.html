@@ -6,14 +6,14 @@
     <meta name="description" content="Application form for the Senior Product Designer role.">
     <title>Apply for Senior Product Designer — JOBLY</title>
     <link rel="icon" href="./assets/icons/jobly-cat.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/Web-Technologies-and-Web-Design/assets/styles/main.css">
+    <link rel="stylesheet" href="./assets/styles/main.css">
 </head>
 <body>
 
-<section class="apply-hero" aria-labelledby="apply-hero-title">
+<section class="apply-hero u-animate-fade" aria-labelledby="apply-hero-title">
     <picture class="apply-hero__media">
-        <source type="image/webp" srcset="./assets/images/apply-hero-512.webp 512w, ./assets/images/apply-hero-1024.webp 1024w" sizes="100vw">
-        <img src="./assets/images/apply-hero-1024.jpg" srcset="./assets/images/apply-hero-512.jpg 512w, ./assets/images/apply-hero-1024.jpg 1024w" sizes="100vw" width="1024" height="435" alt="Startup team collaborating in a creative office" decoding="async">
+        <source type="image/webp" srcset="assets/images/apply-hero-512.webp 512w, assets/images/apply-hero-1024.webp 1024w" sizes="100vw">
+        <img src="./assets/images/apply-hero-1024.jpg" srcset="assets/images/apply-hero-512.jpg 512w, assets/images/apply-hero-1024.jpg 1024w" sizes="100vw" width="1024" height="434" alt="Startup team collaborating in a creative office" decoding="async">
     </picture>
 
 <header class="site-header site-header--apply">
@@ -25,7 +25,9 @@
         <nav class="site-header__nav" aria-label="Main navigation">
             <ul class="site-header__list">
                 <li class="site-header__item">
-                    <a class="site-header__link" href="./jobs.html" data-i18n="nav.jobs">Find jobs</a>
+
+                        <a class="site-header__link" href="./index.html" data-i18n="nav.home">Home</a>
+
                 </li>
                 <li class="site-header__item">
                     <a class="site-header__link" href="./jobs.html#company-filter" data-i18n="nav.companies">Companies</a>
@@ -52,7 +54,7 @@
 
 <main class="apply-layout">
     <aside class="apply-sidebar" aria-labelledby="summary-title">
-        <section class="application-summary">
+        <section class="application-summary u-animate-appear">
             <p class="application-summary__eyebrow">Role</p>
             <h2 id="summary-title" data-i18n="apply.summary.title">Product Designer</h2>
             <p class="application-summary__meta">NoSanD NoGames · Remote · Full-time</p>
@@ -86,14 +88,14 @@
         </section>
     </aside>
 
-    <section class="application" aria-labelledby="application-title">
+    <section class="application u-animate-slide" aria-labelledby="application-title">
         <header class="application__header">
             <p class="application__eyebrow" data-i18n="apply.application.eyebrow">Application</p>
             <h2 id="application-title" data-i18n="apply.application.title">Tell us about you</h2>
             <p id="application-help" data-i18n="apply.application.help">No cover-letter drama. Keep it simple.</p>
         </header>
 
-        <form class="application-form" action="./apply.html" method="get" aria-describedby="application-help">
+        <form class="application-form" action="./apply.html" method="post" aria-describedby="application-help">
             <div class="application-form__field">
                 <label for="first-name" data-i18n="form.firstName">First name</label>
                 <input id="first-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Your first name" data-i18n-placeholder="form.firstNamePlaceholder">
@@ -116,9 +118,10 @@
             </div>
             <div class="application-form__footer">
                 <ul class="application-form__tags"><li>Portfolio first</li><li>Short intro</li><li>No fluff</li></ul>
-                <button type="submit" data-i18n="actions.sendApplication">Send application</button>
+                <button type="submit" disabled data-i18n="actions.sendApplication">Send application</button>
             </div>
         </form>
+        <p class="application__demo u-mt-2">Demo form — submissions will be enabled in Lab 4.</p>
     </section>
 </main>
 
@@ -127,8 +130,9 @@
         <img class="site-footer__logo" src="./assets/icons/jobly-cat.svg" alt="" width="28" height="28">
         <span>JOBLY</span>
     </a>
-    <p class="site-footer__tagline" data-i18n="footer.tagline">Jobs for curious humans.</p>
+    <p class="site-footer__tagline u-hidden" data-i18n="footer.tagline">Jobs for curious humans.</p>
     <p class="site-footer__copyright">© 2026 Korolova Sophia</p>
 </footer>
 </body>
 </html>
+

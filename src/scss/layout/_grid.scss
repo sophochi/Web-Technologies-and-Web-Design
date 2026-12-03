@@ -1,23 +1,10 @@
 @use '../abstracts' as a;
 
-.l-container {
-    @include a.grid-container;
-}
-
+// Reusable layout classes, used by the featured vacancy list.
 .l-row {
-    @include a.grid-row(4, 16px);
-
-    @include a.tablet {
-        @include a.grid-row(8, 16px);
-    }
-
-    @include a.desktop {
-        @include a.grid-row(12, 24px);
-    }
+    @include a.responsive-grid(18px);
 }
 
-@for $i from 1 through 12 {
-    .l-col-#{$i} {
-        @include a.grid-col($i);
-    }
+.l-col--card {
+    @include a.responsive-col(4, 4, 4);
 }

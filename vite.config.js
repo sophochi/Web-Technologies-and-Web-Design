@@ -1,16 +1,11 @@
-
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
     root: "site",
     publicDir: "../public",
-
-    // Локально — /, на GitHub Pages — шлях репозиторію
-    base: command === "serve"
-        ? "/"
-        : "/Web-Technologies-and-Web-Design/",
-
+    // Relative production paths work both at a domain root and on GitHub Pages.
+    base: command === "serve" && !isPreview ? "/" : "./",
     build: {
         outDir: "../dist",
         emptyOutDir: true,
@@ -23,15 +18,6 @@ export default defineConfig(({ command }) => ({
             }
         }
     },
-
-    server: {
-        host: "0.0.0.0",
-        port: 5173,
-        strictPort: true
-    },
-
-    preview: {
-        host: "0.0.0.0",
-        port: 4173
-    }
+    server: { host: "0.0.0.0", port: 5173, strictPort: true },
+    preview: { host: "0.0.0.0", port: 4173, strictPort: true }
 }));

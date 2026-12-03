@@ -3,10 +3,10 @@
     description: 'Application form for the Senior Product Designer role.'
 }) %>
 
-<section class="apply-hero" aria-labelledby="apply-hero-title">
+<section class="apply-hero u-animate-fade" aria-labelledby="apply-hero-title">
     <picture class="apply-hero__media">
-        <source type="image/webp" srcset="./assets/images/apply-hero-512.webp 512w, ./assets/images/apply-hero-1024.webp 1024w" sizes="100vw">
-        <img src="./assets/images/apply-hero-1024.jpg" srcset="./assets/images/apply-hero-512.jpg 512w, ./assets/images/apply-hero-1024.jpg 1024w" sizes="100vw" width="1024" height="435" alt="Startup team collaborating in a creative office" decoding="async">
+        <source type="image/webp" srcset="/assets/images/apply-hero-512.webp 512w, /assets/images/apply-hero-1024.webp 1024w" sizes="100vw">
+        <img src="/assets/images/apply-hero-1024.jpg" srcset="/assets/images/apply-hero-512.jpg 512w, /assets/images/apply-hero-1024.jpg 1024w" sizes="100vw" width="1024" height="434" alt="Startup team collaborating in a creative office" decoding="async">
     </picture>
     <%- include('../partials/header.ejs', { variant: 'apply' }) %>
     <div class="apply-hero__content">
@@ -23,7 +23,7 @@
 
 <main class="apply-layout">
     <aside class="apply-sidebar" aria-labelledby="summary-title">
-        <section class="application-summary">
+        <section class="application-summary u-animate-appear">
             <p class="application-summary__eyebrow">Role</p>
             <h2 id="summary-title" data-i18n="apply.summary.title">Product Designer</h2>
             <p class="application-summary__meta"><%= selectedJob.company %> · Remote · Full-time</p>
@@ -46,7 +46,7 @@
             <button class="application-summary__save" type="button" disabled aria-label="Save for later, coming soon">Save for later</button>
         </section>
         <section class="apply-sidebar__note" aria-labelledby="apply-note-title">
-            <div class="apply-sidebar__cat"><img src="./assets/icons/jobly-cat.svg" alt="" width="30" height="30"></div>
+            <div class="apply-sidebar__cat"><img src="/assets/icons/jobly-cat.svg" alt="" width="30" height="30"></div>
             <h3 id="apply-note-title">No cover-letter theatre.</h3>
             <p>Keep it simple. Share your portfolio, a few words about your work, and why this role feels right for you.</p>
             <ul>
@@ -57,14 +57,14 @@
         </section>
     </aside>
 
-    <section class="application" aria-labelledby="application-title">
+    <section class="application u-animate-slide" aria-labelledby="application-title">
         <header class="application__header">
             <p class="application__eyebrow" data-i18n="apply.application.eyebrow">Application</p>
             <h2 id="application-title" data-i18n="apply.application.title">Tell us about you</h2>
             <p id="application-help" data-i18n="apply.application.help">No cover-letter drama. Keep it simple.</p>
         </header>
 
-        <form class="application-form" action="./apply.html" method="get" aria-describedby="application-help">
+        <form class="application-form" action="./apply.html" method="post" aria-describedby="application-help">
             <div class="application-form__field">
                 <label for="first-name" data-i18n="form.firstName">First name</label>
                 <input id="first-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Your first name" data-i18n-placeholder="form.firstNamePlaceholder">
@@ -87,9 +87,10 @@
             </div>
             <div class="application-form__footer">
                 <ul class="application-form__tags"><li>Portfolio first</li><li>Short intro</li><li>No fluff</li></ul>
-                <button type="submit" data-i18n="actions.sendApplication">Send application</button>
+                <button type="submit" disabled data-i18n="actions.sendApplication">Send application</button>
             </div>
         </form>
+        <p class="application__demo u-mt-2">Demo form — submissions will be enabled in Lab 4.</p>
     </section>
 </main>
 

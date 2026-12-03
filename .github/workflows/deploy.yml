@@ -37,17 +37,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Render EJS pages
-        run: npm run render
-
-      - name: Validate HTML
-        run: npm run validate:html
-
-      - name: Run ESLint
-        run: npm run lint
-
-      - name: Build Vite project
-        run: npm run build:vite
+      - name: Build and verify JOBLY
+        run: npm run check
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

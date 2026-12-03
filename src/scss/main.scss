@@ -1,3 +1,4 @@
+@use 'vendors/index';
 @use 'base/reset';
 @use 'base/base';
 @use 'base/typography';
@@ -16,5 +17,4 @@
 @use 'pages/job-details';
 @use 'pages/apply';
 @use 'themes/default';
-@use 'vendors/index';
 @use 'base/print';

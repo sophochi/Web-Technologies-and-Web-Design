@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Senior Product Designer role at NoSanD NoGames.">
     <title>Senior Product Designer — JOBLY</title>
-    <link rel="icon" href="./assets/icons/jobly-cat.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/icons/jobly-cat.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/styles/main.css">
 </head>
 <body>
 
 <header class="site-header site-header--details">
     <a class="site-header__brand" href="./index.html" aria-label="JOBLY — Home">
-        <img class="site-header__logo" src="./assets/icons/jobly-cat.svg" alt="" width="32" height="32">
+        <img class="site-header__logo" src="/assets/icons/jobly-cat.svg" alt="" width="32" height="32">
         <span class="site-header__name">JOBLY</span>
     </a>
 
@@ -27,7 +27,7 @@
         <meta itemprop="employmentType" content="FULL_TIME">
         <meta itemprop="jobLocationType" content="TELECOMMUTE">
 
-        <header class="job-details__header">
+        <header class="job-details__header u-animate-fade">
             <div class="job-details__intro">
                 <div class="job-details__eyebrows">
                     <p class="job-details__company" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization">
@@ -37,7 +37,7 @@
                     <span class="job-details__highlight job-details__highlight--orange">Magazine-like</span>
                 </div>
                 <h1 itemprop="title" data-i18n="details.title">Senior Product Designer</h1>
-                <ul class="job-details__tags">
+                <ul class="job-details__tags u-mt-2">
                     <li>Remote</li>
                     <li>Full-time</li>
                     <li>Senior</li>
@@ -46,22 +46,22 @@
             <div class="job-details__visual">
                 <span class="job-details__sticker" aria-hidden="true">Find your role</span>
                 <picture class="job-details__media">
-                    <source type="image/webp" srcset="./assets/images/details-hero-320.webp 320w, ./assets/images/details-hero-639.webp 639w" sizes="(max-width: 767px) 100vw, 360px">
-                    <img src="./assets/images/details-hero-639.jpg" srcset="./assets/images/details-hero-320.jpg 320w, ./assets/images/details-hero-639.jpg 639w" sizes="(max-width: 767px) 100vw, 360px" width="639" height="426" alt="Designer working with a color palette and interface mockups" decoding="async">
+                    <source type="image/webp" srcset="/assets/images/details-hero-320.webp 320w, /assets/images/details-hero-639.webp 639w" sizes="(max-width: 767px) calc(100vw - 48px), 320px">
+                    <img src="/assets/images/details-hero-639.jpg" srcset="/assets/images/details-hero-320.jpg 320w, /assets/images/details-hero-639.jpg 639w" sizes="(max-width: 767px) calc(100vw - 48px), 320px" width="639" height="426" alt="Designer working with a color palette and interface mockups" decoding="async">
                 </picture>
             </div>
         </header>
 
         <div class="job-details__content">
             <div class="job-details__sections">
-                <section class="job-details__section" aria-labelledby="about-role-title">
+                <section class="job-details__section u-animate-slide" aria-labelledby="about-role-title">
                     <h2 id="about-role-title" data-i18n="details.about.title">About the role</h2>
                     <p itemprop="description" data-i18n="details.about.text">
                         You will shape calm, useful product experiences for a startup team and work closely with product and engineering from first sketch to shipped feature.
                     </p>
                 </section>
 
-                <section class="job-details__section" aria-labelledby="responsibilities-title">
+                <section class="job-details__section u-animate-slide" aria-labelledby="responsibilities-title">
                     <h2 id="responsibilities-title" data-i18n="details.responsibilities.title">What you’ll do</h2>
                     <ul>
                         <li data-i18n="details.responsibilities.one">Design end-to-end product flows.</li>
@@ -71,7 +71,7 @@
                     </ul>
                 </section>
 
-                <section class="job-details__section" aria-labelledby="requirements-title">
+                <section class="job-details__section u-animate-slide" aria-labelledby="requirements-title">
                     <h2 id="requirements-title" data-i18n="details.requirements.title">Requirements</h2>
                     <ul class="job-details__skills">
                         <li itemprop="skills">Figma</li>
@@ -83,7 +83,7 @@
             </div>
 
             <aside class="job-cta" aria-labelledby="job-cta-title">
-                <div class="job-cta__panel">
+                <div class="job-cta__panel u-animate-appear">
                     <p class="job-cta__eyebrow">Like this role?</p>
                     <h2 id="job-cta-title" data-i18n="details.cta.title">Make your move.</h2>
                     <dl>
@@ -121,11 +121,12 @@
 
 <footer class="site-footer">
     <a class="site-footer__brand" href="./index.html">
-        <img class="site-footer__logo" src="./assets/icons/jobly-cat.svg" alt="" width="28" height="28">
+        <img class="site-footer__logo" src="/assets/icons/jobly-cat.svg" alt="" width="28" height="28">
         <span>JOBLY</span>
     </a>
-    <p class="site-footer__tagline" data-i18n="footer.tagline">Jobs for curious humans.</p>
+    <p class="site-footer__tagline u-hidden" data-i18n="footer.tagline">Jobs for curious humans.</p>
     <p class="site-footer__copyright">© 2026 Korolova Sophia</p>
 </footer>
 </body>
 </html>
+

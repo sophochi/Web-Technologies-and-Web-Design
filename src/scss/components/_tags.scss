@@ -1,9 +1,7 @@
 @use '../abstracts' as a;
 
 .job-details__tags,
-.job-details__skills,
-.apply-page__header > ul,
-.job-cta__reasons ul {
+.job-details__skills {
     @include a.flex(row, center, flex-start, a.$space-2, wrap);
     list-style: none;
 
@@ -18,8 +16,7 @@
     }
 }
 
-.job-details__tags li:first-child,
-.apply-page__header > ul li:first-child {
+.job-details__tags li:first-child {
     background: a.$color-pink;
     border-color: a.$color-pink;
 }
