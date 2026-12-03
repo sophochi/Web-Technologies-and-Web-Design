@@ -1,5 +1,6 @@
 <% const headerVariant = typeof variant === 'undefined' ? 'default' : variant; %>
 <header class="site-header site-header--<%= headerVariant %>">
+    <div class="site-header__inner">
     <a class="site-header__brand" href="./index.html" aria-label="JOBLY — Home">
         <img class="site-header__logo" src="/assets/icons/jobly-cat.svg" alt="" width="32" height="32">
         <span class="site-header__name">JOBLY</span>
@@ -29,4 +30,5 @@
             <button class="site-header__signin" type="button" disabled data-i18n="actions.signIn">Sign in</button>
         <% } %>
     <% } %>
+    </div>
 </header>
