@@ -1,14 +1,18 @@
 @use '../abstracts' as a;
 
 .site-header {
-    @include a.flex(row, center, space-between, a.$space-4);
-    min-height: 80px;
-    padding-block: 16px;
-    @include a.page-padding;
+    width: 100%;
     background: a.$color-cream;
     position: relative;
     z-index: 5;
-    flex-wrap: wrap;
+
+    &__inner {
+        @include a.flex(row, center, space-between, a.$space-4);
+        min-height: 80px;
+        padding-block: 16px;
+        @include a.page-padding;
+        flex-wrap: wrap;
+    }
 
     &__nav { order: 3; width: 100%; margin-left: auto; }
 
@@ -70,8 +74,7 @@
     }
 
     @include a.tablet {
-        min-height: 82px;
-        flex-wrap: nowrap;
+        &__inner { min-height: 82px; flex-wrap: nowrap; }
         &__nav { order: 0; width: auto; }
         &__list { gap: 22px; }
         &__link { font-size: 14px; }
