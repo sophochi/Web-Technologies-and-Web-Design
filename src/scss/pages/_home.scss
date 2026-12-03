@@ -1,11 +1,15 @@
 @use '../abstracts' as a;
 
 .hero {
-    @include a.responsive-grid(32px);
-    @include a.page-padding;
-    align-items: center;
-    padding-block: 36px 52px;
+    width: 100%;
     background: a.$color-blush;
+
+    &__inner {
+        @include a.responsive-grid(32px);
+        @include a.page-padding;
+        align-items: center;
+        padding-block: 36px 52px;
+    }
 
     &__content {
         @include a.responsive-col(4, 4, 7);
@@ -66,15 +70,14 @@
         button { color: a.$color-cream; background: a.$color-wine; white-space: nowrap; }
         button:hover { background: a.tint(a.$color-wine, 8%); }
     }
-    @include a.mobile { padding-block: 40px 52px; }
+    @include a.mobile { &__inner { padding-block: 40px 52px; } }
     @include a.tablet {
-        padding-block: 44px;
+        &__inner { padding-block: 44px; }
         &__title { font-size: clamp(38px, 6vw, 64px); }
         &__visual { justify-self: end; }
     }
     @include a.desktop {
-        min-height: 540px;
-        padding-block: 48px;
+        &__inner { min-height: 540px; padding-block: 48px; }
         &__title { font-size: 76px; }
         &__media img { height: 390px; aspect-ratio: auto; }
     }
