@@ -1,3 +1,4 @@
+// production build verification and deployment checks
 import { Buffer } from "node:buffer";
 import { readFile, access } from 'node:fs/promises';
 import { resolve, relative, isAbsolute } from 'node:path';
