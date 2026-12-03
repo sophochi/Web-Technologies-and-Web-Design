@@ -18,7 +18,7 @@ Keep short weekly notes:
 ## Week 4
 -
 
-## Lab 3 — SCSS and responsive layout
+## Lab 3 - SCSS and responsive layout
 
 - Consolidated styles under `src/scss/` and retained semantic EJS templates.
 - Integrated 4/8/12-column grid, gutters and responsive column spans into real page layouts.
