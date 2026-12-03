@@ -1,3 +1,4 @@
+# ignore dependencies and generated build files
 node_modules/
 site/
 dist/
