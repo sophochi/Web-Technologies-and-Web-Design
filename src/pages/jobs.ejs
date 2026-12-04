@@ -12,7 +12,7 @@
             <h1 id="jobs-title" data-i18n="jobs.hero.title">Startup jobs</h1>
             <p data-i18n="jobs.hero.text">Hand-picked roles from small, ambitious tech teams.</p>
 
-            <form class="job-search u-mt-2" action="./jobs.html" method="get" role="search">
+            <form id="jobs-search-form" class="job-search u-mt-2" action="./jobs.html" method="get" role="search">
                 <div class="job-search__field">
                     <label class="u-visually-hidden" for="jobs-role" data-i18n="search.roleLabel">Search by role or company</label>
                     <input id="jobs-role" name="query" type="search" placeholder="Search by role or company" data-i18n-placeholder="search.jobsPlaceholder">
@@ -50,37 +50,54 @@
     </section>
 
     <section class="jobs-results" aria-labelledby="results-title">
-        <form class="filters" action="./jobs.html" method="get">
+        <form id="jobs-filter-form" class="filters" action="./jobs.html" method="get">
             <fieldset>
                 <legend data-i18n="jobs.filters.legend">Filter</legend>
-                <label><input type="checkbox" name="workMode" value="remote"> <span data-i18n="filters.remote">Remote</span></label>
-                <label><input type="checkbox" name="category-design" value="design"> <span data-i18n="filters.design">Design</span></label>
-                <label><input type="checkbox" name="category-engineering" value="engineering"> <span data-i18n="filters.engineering">Engineering</span></label>
-                <label><input type="checkbox" name="category-junior" value="junior"> <span data-i18n="filters.juniorFriendly">Junior friendly</span></label>
-                <label><input type="checkbox" name="sort" value="newest"> <span data-i18n="filters.newest">Newest</span></label>
+                <label><input id="filter-remote" type="checkbox" name="workMode" value="Remote"> <span data-i18n="filters.remote">Remote</span></label>
+                <label><input id="filter-design" type="checkbox" name="category" value="Design" data-category> <span data-i18n="filters.design">Design</span></label>
+                <label><input id="filter-engineering" type="checkbox" name="category" value="Engineering" data-category> <span data-i18n="filters.engineering">Engineering</span></label>
+                <label><input id="filter-product" type="checkbox" name="category" value="Product" data-category> <span>Product</span></label>
+                <label><input id="filter-junior" type="checkbox" name="juniorFriendly" value="true"> <span data-i18n="filters.juniorFriendly">Junior friendly</span></label>
+                <label><input id="filter-newest" type="checkbox" name="newest" value="true"> <span data-i18n="filters.newest">Newest</span></label>
             </fieldset>
 
             <div id="company-filter" class="filters__company">
                 <label for="company" data-i18n="filters.company">Company</label>
-                <select id="company" name="company">
+                <select id="company" name="companyId" aria-describedby="company-status">
                     <option value="">All companies</option>
-                    <option value="nosand-nogames">NoSanD NoGames</option>
-                    <option value="rozetka">Rozetka</option>
-                    <option value="ruslan-baginskiy">Ruslan Baginskiy</option>
+                </select>
+                <p id="company-status" class="filters__hint" role="status" hidden></p>
+            </div>
+
+            <div class="filters__sorting">
+                <label for="sort-order">Sort by</label>
+                <select id="sort-order" name="sort">
+                    <option value="recommended">Recommended</option>
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="salary-high">Salary: high to low</option>
+                    <option value="salary-low">Salary: low to high</option>
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="most-liked">Most liked</option>
                 </select>
             </div>
 
-            <button type="submit" data-i18n="actions.applyFilters">Apply filters</button>
+            <div class="filters__actions">
+                <button type="submit" data-i18n="actions.applyFilters">Apply filters</button>
+                <button id="clear-filters" class="filters__reset" type="button">Clear filters</button>
+            </div>
         </form>
 
         <header class="jobs-results__header">
             <h2 id="results-title">Startup roles</h2>
             <p data-i18n="jobs.results.text">Curated startup roles with clear filters and quick role previews.</p>
-            <p><time datetime="2026-11-20" data-i18n="jobs.results.updated">Updated today</time></p>
+            <p class="jobs-results__updated">Demo listings</p>
         </header>
 
         <p id="jobs-status" class="api-status" role="status" aria-live="polite">Loading available jobs…</p>
         <ul id="job-list" class="jobs-results__list"></ul>
+        <p id="results-summary" class="jobs-results__summary" role="status" aria-live="polite"></p>
+        <div id="jobs-pagination" class="jobs-results__pagination"></div>
     </section>
 </main>
 

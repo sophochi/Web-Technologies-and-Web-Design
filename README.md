@@ -49,12 +49,13 @@ BEM examples: `job-card`, `job-card__title`, `job-card--featured`; utilities and
 
 `npm run check` generates and validates all four pages, checks JS, builds production assets and verifies local links, anchor IDs, WebP, CSS, breakpoints, grid column counts and animations. For visual verification use DevTools at 360, 390, 768, 1280 and 1440 px on all four pages, test keyboard navigation and print preview (Ctrl+P). Compare the desktop and mobile layouts with the original Figma frames. GitHub Actions deploys `dist/` to Pages on push to main. Set Settings → Pages → Source to GitHub Actions.
 
-## Lab 4 — API-driven pages (step 4)
+## Lab 4 — API integration and interactive job listing (steps 4–5)
 
-The Home, Jobs and Job Details pages now load vacancies from the local **json-server** database.
-There are 24 demonstration vacancies in `api/db.json`. They are mock listings, not verified job postings.
+Home, Jobs and Job Details fetch demonstration vacancy data using `axios`,
+`ItemService` and the local `json-server`. The dataset (`api/db.json`) contains
+24 fictional jobs and 10 companies; these are **not live job listings**.
 
-From the repository root in Codespaces:
+### Run in GitHub Codespaces
 
 ```bash
 npm ci
@@ -62,19 +63,49 @@ npm run check
 npm run dev
 ```
 
-- Vite site: port **5173** (open the forwarded Codespaces link).
-- JSON API: port **5174**.
-- In the Vite browser, requests to `/api/topic9/jobs` are proxied to port 5174.
-- Home (`index.html`): featured vacancies and category counts from the API.
-- Jobs (`jobs.html`): loads all current demo vacancies and shows the actual result count.
-- Job Details (`job-details.html?id=1`, `?id=2`, etc.): fetches the selected vacancy by numeric ID and links to `apply.html?jobId=...`.
-- Missing/invalid vacancies and connection errors display messages rather than the wrong static vacancy.
+Use the forwarded **5173** port for the Vite site. The local `json-server` runs on
+**5174**; Vite proxies `/api/topic9/*` to `http://127.0.0.1:5174/topic9/*`.
 
-The Apply form remains a demo. Submissions, interactive search/filters/sorting, and pagination are separate Lab 4 steps.
+### Pages and interactions
 
-**Deployment limitation:** GitHub Pages serves static files but cannot run `json-server`.
-To make these pages work publicly without Codespaces, host the API separately and set
-`VITE_API_BASE_URL` to the external API's full `/topic9` base URL at build time.
-Without a reachable API, the pages intentionally display an error state.
+- **Home**: three API-driven featured jobs, category counts and a search form.
+- **Jobs**: searches vacancies by title, company, description or tag and filters
+  by location, Remote format, Design/Engineering/Product categories (including
+  simultaneous selections), junior-friendly status and company. Companies are
+  loaded dynamically from `/topic9/companies`.
+- **Sort**: Recommended, newest/oldest, salary ascending/descending, title A–Z
+  and most-liked. The existing *Newest* checkbox is a sort shortcut.
+- **Pagination**: six results per page with Previous/Next, numbered page
+  buttons, result counts and no-results messaging. Page and filters are
+  preserved in the query string and restored via browser Back/Forward.
+- **Job Details**: reads numeric `id` from the URL, loads that job from the API,
+  fills salary/description/requirements and links to `apply.html?jobId=…`.
 
-Run `npm run test:lab4` to check the JavaScript modules without the production build.
+Search and filters on Jobs are performed client-side on the API-loaded
+catalogue to support OR across multiple categories. `ItemService` retrieves
+the complete catalogue in API pages of 100, then `Paginator` renders pages of 6.
+This is appropriate for the small demonstration dataset; larger datasets
+would benefit from server-side pagination and search.
+
+Example local URLs:
+
+```text
+/jobs.html?role=design
+/jobs.html?query=frontend&workMode=Remote
+/jobs.html?category=Design&category=Engineering&sort=salary-high
+/jobs.html?location=Kyiv&juniorFriendly=true&page=2
+/job-details.html?id=2
+```
+
+Run `npm run test:lab4` to execute the unit and integration-oriented
+tests for services, DOM rendering, URL parameters, combined filters, sorting,
+pagination and dynamic details. `npm run check` also validates HTML and JS,
+compiles Sass and verifies the Vite production build.
+
+**GitHub Pages limitation:** GitHub Pages is static and cannot run `json-server`.
+For a public API-backed deployment, host the backend separately and provide
+`VITE_API_BASE_URL` pointing to its full `/topic9` API base at build time.
+Without an accessible backend, the API pages display an error.
+
+Submitting the Apply form (POST), caching, hash routing and optimistic likes
+belong to later Lab 4 steps.

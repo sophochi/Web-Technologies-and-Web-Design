@@ -1,0 +1,48 @@
+@use '../abstracts' as a;
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    &__button {
+        min-width: 42px;
+        min-height: 42px;
+        padding: 9px 13px;
+        border: 1px solid a.$color-border;
+        border-radius: 12px;
+        background: a.$color-white;
+        color: a.$color-wine;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background a.$transition-fast, border-color a.$transition-fast;
+
+        &:hover:not(:disabled) {
+            background: a.$color-blush;
+            border-color: a.$color-pink;
+        }
+
+        &[aria-current='page'] {
+            background: a.$color-wine;
+            border-color: a.$color-wine;
+            color: a.$color-white;
+        }
+
+        &:focus-visible {
+            @include a.focus-ring;
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: .6;
+        }
+
+        &[aria-current='page']:disabled {
+            opacity: 1;
+        }
+    }
+}

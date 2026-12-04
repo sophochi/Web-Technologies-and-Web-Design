@@ -89,3 +89,75 @@
         > button { justify-self: end; }
     }
 }
+
+
+.jobs-results {
+    &__summary {
+        color: a.$color-graphite;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    &__pagination {
+        margin-top: 4px;
+    }
+
+    &__updated {
+        color: a.$color-wine;
+        font-size: 12px;
+        font-weight: 650;
+        text-transform: uppercase;
+    }
+}
+
+.filters {
+    &__sorting {
+        display: grid;
+        gap: 5px;
+        max-width: 300px;
+    }
+
+    &__sorting label {
+        font-size: 12px;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    &__reset {
+        background: a.$color-white;
+        color: a.$color-wine;
+        border: 1px solid a.$color-border;
+    }
+
+    &__reset:hover:not(:disabled) {
+        background: a.$color-blush;
+    }
+
+    &__hint {
+        color: a.$color-error;
+        font-size: 12px;
+    }
+
+    &__hint[hidden] {
+        display: none;
+    }
+
+    @include a.tablet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 14px;
+
+        fieldset { grid-column: 1 / -1; }
+        &__company, &__sorting { max-width: none; }
+        &__actions { grid-column: 1 / -1; }
+    }
+
+    @include a.desktop {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        &__actions { grid-column: auto; }
+    }
+}
