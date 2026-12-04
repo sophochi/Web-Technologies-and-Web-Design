@@ -10,6 +10,11 @@ $color-black: #241718;
 $color-border: #e5d3c9;
 $color-error: #b93838;
 
+// Semantic roles: reuse palette values without duplicating hex codes.
+$color-primary: $color-wine;
+$color-accent: $color-pink;
+$color-text-muted: $color-graphite;
+
 $font-heading: 'Fraunces', Georgia, serif;
 $font-body: 'Instrument Sans', Arial, sans-serif;
 
