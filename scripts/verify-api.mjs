@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import jsonServer from 'json-server';
+import topic9Routes from '../api/topic9-routes.cjs';
 
 const root = resolve(import.meta.dirname, '..');
 const databasePath = resolve(root, 'api/db.json');
@@ -14,6 +15,7 @@ const routes = JSON.parse(await readFile(routesPath, 'utf8'));
 
 const app = jsonServer.create();
 app.use(jsonServer.defaults({ logger: false }));
+app.use(topic9Routes);
 app.use(jsonServer.rewriter(routes));
 app.use(jsonServer.bodyParser);
 app.use(jsonServer.router(database));

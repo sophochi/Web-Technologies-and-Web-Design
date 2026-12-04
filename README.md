@@ -20,7 +20,8 @@ npm run dev
 - Frontend (Vite): **port 5173**. In Codespaces, open the forwarded port.
 - JSON API (`json-server`): **port 5174**, started alongside Vite by `npm run dev`.
 - Sass changes are watched and compiled while the development server runs.
-- The site starts at `/index.html`; other pages are `/jobs.html`,
+- The backend entry point is `api/server.cjs`, with explicit JOBLY routes in
+`api/topic9-routes.cjs`. The site starts at `/index.html`; other pages are `/jobs.html`,
   `/job-details.html?id=2`, and `/apply.html?jobId=2`.
 - Vite proxies frontend `/api/topic9/...` requests to the local backend
   `/topic9/...`. `npm run build:vite` builds files under `dist/`.

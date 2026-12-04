@@ -11,7 +11,7 @@
         "validate:html": "html-validate \"site/*.html\"",
         "lint": "eslint . --ext .js,.mjs",
         "dev": "npm run dev:vite",
-        "dev:vite": "npm run styles && npm run render && concurrently --kill-others \"vite\" \"npm run styles:watch\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
+        "dev:vite": "npm run styles && npm run render && concurrently --kill-others \"vite\" \"npm run styles:watch\" \"node api/server.cjs\"",
         "build": "npm run build:vite",
         "build:vite": "npm run styles && npm run render && npm run validate:html && npm run lint && vite build && npm run verify:build",
         "preview": "npm run preview:vite",

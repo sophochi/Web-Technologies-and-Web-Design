@@ -1,9 +1,12 @@
 # Topic APIs with /topic{n}/... prefixes (json-server)
 
-Run:
+Run from the repository root (Node.js 22):
 ```bash
-json-server --watch db.json --routes routes.json --port 5174
+npm ci
+npm run dev
 ```
+
+The local API uses `api/server.cjs` with explicit topic 9 path mappings in `api/topic9-routes.cjs` before the shared `api/routes.json` rules.
 
 Common query params:
 - `_page`, `_limit` – pagination
