@@ -25,20 +25,3 @@ main {
     color: a.$color-wine;
     background: a.$color-pink;
 }
-
-
-// Visible only in the read-only GitHub Pages Lab 4 demonstration.
-.public-demo-notice {
-    margin: 0;
-    padding: 12px 24px;
-    border-bottom: 1px solid a.$color-border;
-    background: a.$color-orange;
-    color: a.$color-wine;
-    font-size: 13px;
-    line-height: 1.5;
-    text-align: center;
-
-    &[hidden] {
-        display: none !important;
-    }
-}
