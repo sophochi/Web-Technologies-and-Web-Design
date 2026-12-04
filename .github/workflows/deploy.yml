@@ -1,10 +1,9 @@
-name: Deploy JOBLY to GitHub Pages
-
+name: Publish JOBLY laboratory versions
 
 on:
   push:
     branches:
-      - main
+      - lab4
   workflow_dispatch:
 
 permissions:
@@ -13,32 +12,131 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify:
+    name: Check Lab 4 before publication
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout lab4
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Test, validate HTML and build
+        run: npm run check
 
+  build:
+    needs: verify
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build laboratory versions
+        shell: bash
+        run: |
+          set -e
 
-      - name: Build and verify JOBLY
-        run: npm run check
+          OUTPUT="$RUNNER_TEMP/pages"
+          mkdir -p "$OUTPUT"
+
+          for LAB in lab2 lab3 lab4; do
+            if git show-ref --verify --quiet "refs/remotes/origin/$LAB"; then
+              echo "Building $LAB"
+
+              WORK="$RUNNER_TEMP/$LAB"
+
+              git worktree add --detach "$WORK" "origin/$LAB"
+
+              cd "$WORK"
+
+              npm ci
+
+              if node -e "process.exit(require('./package.json').scripts.styles ? 0 : 1)"; then
+                npm run styles
+              fi
+
+              npm run render
+
+              npx vite build --base="/${GITHUB_REPOSITORY#*/}/$LAB/"
+
+              mkdir -p "$OUTPUT/$LAB"
+              cp -a dist/. "$OUTPUT/$LAB/"
+
+              cd "$GITHUB_WORKSPACE"
+            fi
+          done
+
+      - name: Create laboratory selection page
+        shell: bash
+        run: |
+          OUTPUT="$RUNNER_TEMP/pages"
+
+          cat > "$OUTPUT/index.html" <<'EOF'
+          <!DOCTYPE html>
+          <html lang="uk">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>JOBLY — Laboratory Works</title>
+            <style>
+              body {
+                font-family: Arial, sans-serif;
+                background: #f2e7dc;
+                color: #422626;
+                max-width: 700px;
+                margin: 80px auto;
+                padding: 24px;
+              }
+
+              h1 {
+                font-size: 48px;
+              }
+
+              a {
+                display: block;
+                padding: 20px;
+                margin: 16px 0;
+                background: #422626;
+                color: white;
+                border-radius: 12px;
+                text-decoration: none;
+              }
+
+              a:hover {
+                background: #a63d60;
+              }
+            </style>
+          </head>
+          <body>
+            <h1>JOBLY</h1>
+            <h2>Лабораторні роботи</h2>
+            <p>Корольова Софія — КН-42</p>
+          EOF
+
+          for LAB in lab2 lab3 lab4; do
+            if [ -f "$OUTPUT/$LAB/index.html" ]; then
+              echo "<a href=\"./$LAB/\">Лабораторна робота №${LAB#lab}</a>" >> "$OUTPUT/index.html"
+            fi
+          done
+
+          echo '</body></html>' >> "$OUTPUT/index.html"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -46,8 +144,17 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ${{ runner.temp }}/pages
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
