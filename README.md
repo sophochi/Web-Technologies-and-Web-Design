@@ -1,61 +1,15 @@
-# JOBLY — Startup Job Board (IT)
+# JOBLY — Startup Job Board
 
-Web Technologies and Web Design · Lab 3 
+Web Technologies and Web Design · Laboratory works 1–4
 
-JOBLY continues the four-page Figma design (Lab 1) and semantic EJS/HTML structure (Lab 2). Lab 3 implements the visual design in SCSS, mobile-first layouts, reusable components and a custom responsive grid. Search, filters, authentication and application submission are UI prototypes; real API interactions are reserved for Lab 4. Do not enter real personal data in the demo.
+JOBLY is a four-page responsive startup vacancy catalogue. This branch, **`lab4`**,
+extends the semantic EJS pages from Lab 2 and the Figma-based SCSS layout from
+Lab 3 with a local JSON API, data-driven DOM rendering, navigation and forms.
+All vacancies and candidate records in this repository are **fictional test data**.
 
-## Pages
+## Run locally / in GitHub Codespaces
 
-| Page | Structure |
-| --- | --- |
-| Home | Search hero, featured job cards, role browser and About section |
-| Jobs | Search hero, filters, company selector and vertical vacancy list |
-| Job Details | JobPosting structured data, description, requirements, CTA sidebar |
-| Apply | Photo hero, job summary, application form and information card |
-
-## SCSS 7–1 architecture
-
-```text
-src/scss/
-  abstracts/   _variables.scss, _functions.scss, _mixins.scss, _index.scss
-  base/        _reset.scss, _base.scss, _typography.scss, _utilities.scss,
-               _animations.scss, _print.scss
-  components/  _button.scss, _forms.scss, _job-card.scss, _tags.scss
-  layout/      _container.scss, _grid.scss, _header.scss, _footer.scss
-  pages/       _home.scss, _jobs.scss, _job-details.scss, _apply.scss
-  themes/      _default.scss
-  vendors/     _index.scss (external Google Fonts stylesheet)
-  main.scss    single Sass entry point
-src/pages/     four EJS page templates
-src/partials/  shared head, header, footer and job card
-src/data/      demo vacancy data
-src/js/        API and state helpers from the starter (Lab 4)
-public/assets/ icons, responsive WebP/JPEG images, generated CSS
-scripts/       render.mjs, verify-build.mjs
-api/           db.json, routes.json, API_MAP.md
-```
-
-BEM examples: `job-card`, `job-card__title`, `job-card--featured`; utilities and layout helpers use `u-` and `l-` prefixes. Sass modules use `@use` and `@forward`. Design tokens include Wine `#452829`, Graphite `#57595b`, Blush `#e8d1c5`, Cream `#f3e8df`, Pink `#f49ab1`, Orange `#f2a65a`, spacing, radius, gutters, transitions and font families Fraunces / Instrument Sans. Fonts require an internet connection; serif and sans-serif fallbacks are available.
-
-## Responsive layout and bonus grid
-
-| Viewport | Grid columns | Column gutter | Page padding |
-| --- | ---: | ---: | ---: |
-| Mobile 360–390 px (base also supports 320 px) | 4 | 12 px | 24 px |
-| Tablet from 768 px | 8 | 16 px | 48 px |
-| Desktop from 1280 px | 12 | 24 px | 72 px |
-
-`grid-container()`, `grid-row($columns, $gutter, $row-gap)` and `grid-col($span, $start)` implement the bonus grid using CSS Grid. `responsive-grid()` and `responsive-col()` reuse those mixins. Home and Jobs heroes, Job Details hero/content and Apply content use the responsive grid directly. Home featured vacancies use `.l-row` and `.l-col--card` (one/two/three cards per row). On tablet Apply uses one full-width column, on desktop a 4/8 split. WebP and JPEG sources have `srcset`, `sizes`, alt text and intrinsic dimensions.
-
-`npm run check` generates and validates all four pages, checks JS, builds production assets and verifies local links, anchor IDs, WebP, CSS, breakpoints, grid column counts and animations. For visual verification use DevTools at 360, 390, 768, 1280 and 1440 px on all four pages, test keyboard navigation and print preview (Ctrl+P). Compare the desktop and mobile layouts with the original Figma frames. GitHub Actions deploys `dist/` to Pages on push to main. Set Settings → Pages → Source to GitHub Actions.
-
-## Lab 4 — API integration and interactive job listing (steps 4–8)
-
-Home, Jobs and Job Details fetch demonstration vacancy data using `axios`,
-`ItemService` and the local `json-server`. The dataset (`api/db.json`) contains
-24 fictional jobs and 10 companies; these are **not live job listings**.
-
-### Run in GitHub Codespaces
+Prerequisites: Node.js 22 and npm, with dependencies installed from `package-lock.json`.
 
 ```bash
 npm ci
@@ -63,138 +17,144 @@ npm run check
 npm run dev
 ```
 
-Use the forwarded **5173** port for the Vite site. The local `json-server` runs on
-**5174**; Vite proxies `/api/topic9/*` to `http://127.0.0.1:5174/topic9/*`.
+- Frontend (Vite): **port 5173**. In Codespaces, open the forwarded port.
+- JSON API (`json-server`): **port 5174**, started alongside Vite by `npm run dev`.
+- Sass changes are watched and compiled while the development server runs.
+- The site starts at `/index.html`; other pages are `/jobs.html`,
+  `/job-details.html?id=2`, and `/apply.html?jobId=2`.
+- Vite proxies frontend `/api/topic9/...` requests to the local backend
+  `/topic9/...`. `npm run build:vite` builds files under `dist/`.
 
-### Pages and interactions
+## Lab 4 requirements and implementation
 
-- **Home**: three API-driven featured jobs, category counts and a search form.
-- **Jobs**: searches vacancies by title, company, description or tag and filters
-  by location, Remote format, Design/Engineering/Product categories (including
-  simultaneous selections), junior-friendly status and company. Companies are
-  loaded dynamically from `/topic9/companies`.
-- **Sort**: Recommended, newest/oldest, salary ascending/descending, title A–Z
-  and most-liked. The existing *Newest* checkbox is a sort shortcut.
-- **Pagination**: six results per page with Previous/Next, numbered page
-  buttons, result counts and no-results messaging. Page and filters are
-  preserved in the query string and restored via browser Back/Forward.
-- **Job Details**: reads numeric `id` from the URL, loads that job from the API,
-  fills salary/description/requirements and links to `apply.html?jobId=…`.
+| Step | Feature | Implementation |
+| --- | --- | --- |
+| 1 | Independent Lab 4 branch | `lab4` is based on completed `lab3`, which remains separate |
+| 2 | API data | `api/db.json` contains 24 fictitious jobs, 10 companies and example applications; `api/routes.json` maps `/topic9/*` |
+| 3 | HTTP/services/components | `src/js/api/http.js`, `ItemService.js`, `src/js/components/ListView.js`, `Paginator.js` |
+| 4 | API pages | `src/js/pages/home.js`, `jobs.js`, `job-details.js` render fetched vacancy data |
+| 5 | Search/filter/sort/paginate | `src/js/core/jobFilters.js` and `src/js/pages/jobs.js` |
+| 6 | Apply validation + POST | `src/js/core/applicationValidation.js`, `src/js/pages/apply.js` |
+| 7 | Cache, loading/error and routing | `RequestCache.js`, `AsyncState.js`, `HashRouter.js` |
+| 8 (bonus) | Optimistic likes with rollback | `OptimisticLikes.js` and Like/Unlike controls in Home and Jobs |
+| 9 | Style, documentation and CI | `src/scss`, this README, GitHub Actions and build/API smoke tests |
 
-Search and filters on Jobs are performed client-side on the API-loaded
-catalogue to support OR across multiple categories. `ItemService` retrieves
-the complete catalogue in API pages of 100, then `Paginator` renders pages of 6.
-This is appropriate for the small demonstration dataset; larger datasets
-would benefit from server-side pagination and search.
+### Search and navigation
 
-Example local URLs:
+The Jobs page fetches the demonstration catalogue from the API, then searches
+over role, company, description and tags. It supports location, work format,
+Design / Engineering / Product categories, junior-friendly vacancies and
+company selection. Categories can be combined. Sorting offers recommended,
+newest, oldest, salary high/low, title A–Z and most-liked; results are shown
+**6 per page**. Filters, sort order and page number are reflected in query
+parameters and preserved with browser Back/Forward navigation.
+
+The Jobs hash router also supports:
 
 ```text
-/jobs.html?role=design
-/jobs.html?query=frontend&workMode=Remote
-/jobs.html?category=Design&category=Engineering&sort=salary-high
-/jobs.html?location=Kyiv&juniorFriendly=true&page=2
-/job-details.html?id=2
+jobs.html#/jobs
+jobs.html#/jobs/2
+jobs.html#/jobs/999
 ```
 
-Run `npm run test:lab4` to execute the unit and integration-oriented
-tests for services, DOM rendering, URL parameters, combined filters, sorting,
-pagination and dynamic details. `npm run check` also validates HTML and JS,
-compiles Sass and verifies the Vite production build.
+The first route shows the list, the second loads the preview of job 2, and
+the last shows a not-found state. This router is scoped to Jobs only; the
+four separate HTML pages still exist and work individually.
 
-**GitHub Pages limitation:** GitHub Pages is static and cannot run `json-server`.
-For a public API-backed deployment, host the backend separately and provide
-`VITE_API_BASE_URL` pointing to its full `/topic9` API base at build time.
-Without an accessible backend, the API pages display an error.
+### Apply and optimistic likes
 
-### Apply form (step 6)
+The Apply page loads the job ID from `?jobId=...` (defaults to the demo job 1
+when omitted). It validates first and last name (2–80 characters), email,
+optional HTTP(S) portfolio URL and a message (20–2000 characters). The
+application is submitted as JSON with POST to `/api/topic9/applications`.
+Invalid fields, connection failures and a successful response have separate
+messages. Only use **fictional candidate data**.
 
-- Open `apply.html?jobId=2` from Job Details to apply for vacancy 2.
-- Apply loads the selected vacancy via `ItemService('jobs').getById(jobId)`.
-- For a direct visit to `apply.html` without a parameter, the demo defaults to job ID 1.
-- Invalid or missing vacancies disable the submit button and show an error.
-- Client-side validation: first and last names 2–80 characters each; a valid
-  email address (up to 254 characters); optional HTTP(S) portfolio URL
-  (up to 2048 characters); required message of 20–2000 characters.
-- Errors are shown beside inputs with `aria-describedby`, `aria-invalid` and
-  live error messages; all fields are re-checked before submitting.
-- On submit, the form sends a POST through `ItemService('applications').create()`
-  to `/api/topic9/applications`, which Vite proxies to the local JSON API.
-- The JSON payload includes `jobId`, candidate fields, `name`, `cvUrl`,
-  `status: 'submitted'`, `date` and `submittedAt`.
-- Duplicate submissions are blocked while the request is pending and after
-  success. A failed request retains the fields, shows an error and allows retry.
-- Success hides the form and displays a confirmation with the returned ID.
-- Demonstration only: `json-server` does not securely store real applications
-  or validate inputs server-side. **Submit fictitious test information only.**
-  A real application would require authentication, server-side validation,
-  rate limits, appropriate security measures and protected storage.
+Home and Jobs cards display Like/Unlike with the server-provided count.
+Clicking immediately changes the counter while PATCH `/api/topic9/jobs/:id`
+is pending. On a failed request the old `likes` and `liked` values return
+and a message explains the rollback. The button is disabled during the
+request to block duplicate clicks. In the demo database `liked` is a
+**shared global flag, not a per-account preference**.
 
-### Cache, loading/error states and hash router (step 7)
+### Cache and states
 
-- `src/js/core/RequestCache.js` holds public GET responses **in memory** for
-  60 seconds; simultaneous identical GETs share one request. Cache entries
-  expire, failed requests are not cached, and successful POST/PATCH on the
-  same resource invalidate its cached items and lists.
-- `ItemService` caches GETs for `jobs` and `companies` by query parameters
-  and ID. Application data is **never cached**. Caching is per open page/tab
-  and does not survive a full page reload.
-- `src/js/components/AsyncState.js` manages accessible loading, success,
-  empty and error statuses, plus Retry controls, on Home, Jobs, Details
-  and Apply's role-loading step. The Apply submit form separately shows
-  sending, success and POST errors.
-- `src/js/core/HashRouter.js` routes the **Jobs page** without a page reload.
-  It supports `jobs.html#/jobs` (list) and `jobs.html#/jobs/2` (vacancy 2
-  preview). The browser Back/Forward buttons work through `hashchange`,
-  and unknown routes show an error. Legacy anchors such as `#company-filter`
-  still display the list.
-- Clicking **View role** on Jobs opens a hash-routed preview containing
-  job details and links to Apply and to the full separate details page.
-  Home and the standalone `job-details.html?id=2` continue working as before.
-- Switching routes while an API request is pending cannot display stale
-  details over a newer route.
+Successful GET results for jobs and companies are cached **in memory for
+60 seconds**. Simultaneous identical requests are shared; failures are
+not cached and successful writes invalidate the resource cache. Application
+records are not cached. All four pages provide loading and error feedback
+and a retry control for their relevant API fetches. This is a temporary
+per-page cache, not offline persistence.
 
-**Note:** The hash router is scoped to Jobs because this project still has
-four separate EJS-generated HTML pages (Lab 2/3 requirement). It does not
-turn all four pages into a single-page application.
+## SCSS design and accessibility
 
-Test with `npm run check` or `npm run test:lab4`, and in the browser try
-`jobs.html#/jobs`, `jobs.html#/jobs/2`, `jobs.html#/jobs/999`,
-and `jobs.html#/invalid`.
+The 7–1 SCSS architecture lives under `src/scss/`: `abstracts`, `base`,
+`components`, `layout`, `pages`, `themes`, `vendors` and `main.scss`.
+Custom Sass mixins implement the responsive **4 / 8 / 12-column** grid.
 
-### Optimistic Like with rollback (bonus, step 8)
+| Viewport | Columns | Gutter | Horizontal padding |
+| --- | ---: | ---: | ---: |
+| Mobile (360–390 px) | 4 | 12 px | 24 px |
+| Tablet (from 768 px) | 8 | 16 px | 48 px |
+| Desktop (from 1280 px) | 12 | 24 px | 72 px |
 
-- Vacancy cards on **Home** (Featured jobs) and **Jobs** have a Like/Unlike
-  button with an accessible name and pressed state (aria-pressed).
-- Clicking immediately updates the visible like count and pressed state
-  **before** the HTTP response arrives. The button is disabled while its
-  request is in flight to prevent duplicate clicks for the same vacancy.
-- OptimisticLikes sends PATCH via ItemService('jobs').update(id,
-  { likes, liked }) to /api/topic9/jobs/:id. Success retains the update.
-- On an HTTP error or an inconsistent response, the original likes and liked
-  values are restored, the button is re-enabled, and an accessible message
-  explains the rollback. This works for Like and Unlike.
-- Successful PATCH invalidates the cached vacancy GET results. Sorting by
-  most-liked is recalculated when a request settles; filters and pagination
-  remain available. Hash routing and standalone role details are unchanged.
-- tests/lab4-likes.test.mjs covers optimistic updates, success, failure,
-  rollback, unlike, duplicate clicks, invalid responses and button rendering.
+SCSS covers the Figma-derived typography and colours, responsive vacancy
+cards, filters, sorting, pagination, Apply validation, job previews, and
+Like/Unlike and loading/error/success states. Controls have visible
+keyboard focus, at least 44 px interactive height where applicable,
+ARIA states, reduced-motion support, print styles and responsive imagery.
+Visual correspondence to Figma must be checked separately at equal
+viewport sizes; automated CSS checks do not prove pixel-perfect fidelity.
 
-**Demo limitation:** api/db.json has a single global liked flag per vacancy,
-not a per-user reaction. Other visitors to the local API share the state,
-and the JSON API has no authentication or concurrency-safe counter. A
-network error only rolls back the client display; in rare cases a server
-may have processed the request even if its response was lost.
+## Verification
 
-### Test the bonus locally
+| Command | Checks |
+| --- | --- |
+| `npm run test:lab4` | Automated Node tests for the service, filters, pagination, form, cache, hash router and optimistic likes |
+| `npm run test:api` | Real GET, PATCH and POST requests to an isolated `json-server` using a **temporary copy** of `api/db.json` |
+| `npm run build:vite` | Compile SCSS, render four EJS pages, validate HTML, run ESLint, build with Vite and verify built resources, page controls, CSS and responsive features |
+| `npm run check` | All three checks above, in order |
+| `npm run dev` | Vite + Sass watcher + JSON API for manual browser testing |
 
-1. Run npm run dev in Codespaces and open the forwarded port 5173.
-2. In Jobs, click Like. The number increases immediately and is persisted
-   by the local JSON server on port 5174. Click Unlike to reverse it.
-3. To demonstrate rollback, load Jobs first, open DevTools > Network,
-   select Offline, then click Like. The visible count changes immediately
-   and restores the original value when the PATCH fails.
-4. Restore Online in DevTools after the demonstration.
-5. Run npm run check to execute all Lab 4 tests and build checks.
+The isolated API test never modifies the repository's original `api/db.json`.
+A test failure exits non-zero and fails CI. The workflow
+`.github/workflows/lab4-check.yml` runs `npm ci` and `npm run check`
+on pushes and pull requests targeting `lab4`, and on manual dispatch.
+Successful runs also upload the generated `dist/` directory as an
+Actions artifact for inspection. Lab 4 CI does **not** deploy to Pages.
 
-Use only fictitious data in this demonstration.
+### Manual browser checklist
+
+1. Open Home and Jobs: vacancies, category counts and company filters load.
+2. In Jobs, combine search + Remote + a category, change sorting and pages,
+   then use Back/Forward to verify state restoration.
+3. Open `jobs.html#/jobs/2`; use the preview's Apply and full-details links.
+4. Open `apply.html?jobId=2`; test empty/invalid inputs, then submit **test
+   data** and check confirmation and the JSON API response.
+5. Click Like and Unlike; verify the count and disabled state. To simulate
+   rollback, load the page, switch DevTools Network to Offline, click Like,
+   and verify the count restores. Turn Network back Online afterwards.
+6. Inspect all four pages at 360, 390, 768, 1280 and 1440 px, with keyboard
+   navigation, responsive images, and print preview.
+
+## Deployment limitations and privacy
+
+**GitHub Pages is a static host; it does not start `json-server`.** A static
+`dist/` build can be published, but API-driven vacancies, likes and
+applications need a separately hosted backend. For such a build, set
+`VITE_API_BASE_URL` to the external backend's complete `/topic9` API base
+URL before building. `vite preview` serves a static build and does not
+provide the development API proxy.
+
+`json-server` is intended for coursework demonstrations only. It has no
+production authentication, authorization, server-side input validation,
+per-user likes, concurrency-safe counters or protected applicant storage.
+Do not submit real names, contact information, portfolios or applications.
+
+## Branches
+
+- `lab2`: semantic HTML / EJS baseline.
+- `lab3`: responsive Figma-based SCSS implementation.
+- `lab4`: API integration, search, form, cache, routing, bonus likes and CI.
+
+Changes on `lab4` do not alter the older branches.

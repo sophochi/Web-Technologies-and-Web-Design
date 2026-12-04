@@ -9,6 +9,18 @@
     color: a.$color-wine;
     font-size: 14px;
     line-height: 1.5;
+
+    &[data-state='loading'] {
+        border-inline-start: 4px solid a.$color-orange;
+    }
+
+    &[data-state='error'] {
+        border-inline-start: 4px solid a.$color-error;
+    }
+
+    &[data-state='empty'] {
+        border-inline-start: 4px solid a.$color-graphite;
+    }
 }
 
 .api-status[hidden],
@@ -26,6 +38,7 @@
 .api-retry {
     justify-self: start;
     width: fit-content;
+    min-height: 44px;
     padding: 9px 18px;
     border: 1px solid a.$color-wine;
     border-radius: 999px;
@@ -61,6 +74,7 @@
     background: a.$color-white;
     font-size: 13px;
     line-height: 1.45;
+    overflow-wrap: anywhere;
 
     &[hidden] {
         display: none !important;

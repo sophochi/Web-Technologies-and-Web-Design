@@ -30,7 +30,7 @@
 
     &__like {
         align-self: flex-end;
-        min-height: 34px;
+        min-height: 44px;
         padding: 6px 14px;
         border: 1px solid a.$color-border;
         border-radius: a.$radius-button;
@@ -41,6 +41,7 @@
         font-weight: 700;
         line-height: 1.25;
         cursor: pointer;
+        touch-action: manipulation;
         transition: background a.$transition-fast, border-color a.$transition-fast;
 
         &:hover:not(:disabled) {

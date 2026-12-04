@@ -119,6 +119,11 @@
         display: none;
     }
 
+    input:focus-visible,
+    textarea:focus-visible {
+        @include a.focus-ring;
+    }
+
     input[aria-invalid='true'],
     textarea[aria-invalid='true'] {
         border: 1px solid a.$color-error;
@@ -160,5 +165,9 @@
 
     &__success[hidden] {
         display: none;
+    }
+
+    &__success:focus-visible {
+        @include a.focus-ring;
     }
 }

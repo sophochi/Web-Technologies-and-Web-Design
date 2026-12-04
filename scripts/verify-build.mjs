@@ -68,4 +68,36 @@ assert(/@media\s*print\b/.test(css), 'Missing print styles');
 assert(/prefers-reduced-motion/.test(css), 'Missing reduced-motion support');
 assert(/\.u-visually-hidden\b/.test(css), 'Missing visibility utility');
 assert(/\.u-mt-2\b/.test(css), 'Missing spacing utility');
+// Step 9: verify the Lab 4 controls are included in the compiled CSS.
+const requiredSelectors = [
+    '.job-card__like',
+    '.like-status',
+    '.api-status',
+    '.api-retry',
+    '.pagination__button',
+    '.application-form__error',
+    '.jobs-route-detail'
+];
+
+for (const selector of requiredSelectors) {
+    assert(css.includes(selector), `Missing interactive stylesheet rule: ${selector}`);
+}
+
+for (const state of ['data-state', 'aria-invalid', 'aria-pressed', 'focus-visible']) {
+    assert(css.includes(state), `Missing accessible control styling: ${state}`);
+}
+
+for (const [page, expected] of [
+    ['index.html', ['featured-job-list', 'featured-like-status']],
+    ['jobs.html', ['jobs-pagination', 'jobs-route-detail', 'jobs-like-status']],
+    ['job-details.html', ['details-status', 'detail-apply']],
+    ['apply.html', ['application-form', 'application-submit', 'application-success']]
+]) {
+    const html = documents.get(page);
+
+    for (const id of expected) {
+        assert(html.includes(`id="${id}"`), `${page}: missing Lab 4 control #${id}`);
+    }
+}
+
 console.log(`Verified ${pages.length} pages, local asset URLs, navigation anchors, CSS and required responsive features (${Buffer.byteLength(css)} bytes).`);

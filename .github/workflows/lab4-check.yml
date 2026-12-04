@@ -4,23 +4,45 @@ on:
   push:
     branches:
       - lab4
+  pull_request:
+    branches:
+      - lab4
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: lab4-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
+    name: Unit tests, API smoke test and production build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Node.js
+
+      - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
+
+      - name: Install locked dependencies
         run: npm ci
-      - name: Run tests, HTML validation, ESLint and Vite build
+
+      - name: Validate tests, real JSON API and production build
         run: npm run check
+
+      - name: Upload verified site
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jobly-lab4-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
