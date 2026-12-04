@@ -9,7 +9,7 @@ const root = resolve(import.meta.dirname, '..');
 const databasePath = resolve(root, 'api/db.json');
 const routesPath = resolve(root, 'api/routes.json');
 const originalBytes = await readFile(databasePath, 'utf8');
-const database = structuredClone(JSON.parse(originalBytes));
+const database = JSON.parse(originalBytes);
 const routes = JSON.parse(await readFile(routesPath, 'utf8'));
 
 const app = jsonServer.create();
