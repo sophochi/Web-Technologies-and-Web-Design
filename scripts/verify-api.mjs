@@ -2,6 +2,7 @@
 // It uses a temporary copy of db.json and never edits the source database.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import process from 'node:process';
 import { copyFile, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -66,7 +67,7 @@ try
         try
         {
             const response = await fetch(base + '/jobs?_page=1&_limit=1', {
-                signal: AbortSignal.timeout(600)
+                signal: globalThis.AbortSignal.timeout(600)
             });
 
             if (response.ok)
