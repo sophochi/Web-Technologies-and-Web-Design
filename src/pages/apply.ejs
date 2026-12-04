@@ -1,6 +1,6 @@
 <%- include('../partials/head.ejs', {
-    title: 'Apply for Senior Product Designer — JOBLY',
-    description: 'Application form for the Senior Product Designer role.'
+    title: 'Apply for a startup role — JOBLY',
+    description: 'Apply for a startup job with JOBLY.'
 }) %>
 
 <section class="apply-hero u-animate-fade" aria-labelledby="apply-hero-title">
@@ -11,8 +11,9 @@
     <%- include('../partials/header.ejs', { variant: 'apply' }) %>
     <div class="apply-hero__content">
         <p class="apply-hero__eyebrow" data-i18n="apply.eyebrow">Apply for</p>
-        <h1 id="apply-hero-title" data-i18n="apply.title">Product Designer</h1>
-        <p class="apply-hero__meta"><%= selectedJob.company %> · <%= selectedJob.workMode %> · Full-time</p>
+        <h1 id="apply-hero-title">Loading role…</h1>
+        <p id="apply-hero-meta" class="apply-hero__meta"></p>
+        <p id="apply-role-status" class="apply-hero__status" role="status" aria-live="polite">Loading role…</p>
         <ul class="apply-hero__tags">
             <li>Editorial style</li>
             <li>Fast + friendly process</li>
@@ -25,24 +26,20 @@
     <aside class="apply-sidebar" aria-labelledby="summary-title">
         <section class="application-summary u-animate-appear">
             <p class="application-summary__eyebrow">Role</p>
-            <h2 id="summary-title" data-i18n="apply.summary.title">Product Designer</h2>
-            <p class="application-summary__meta"><%= selectedJob.company %> · Remote · Full-time</p>
+            <h2 id="summary-title">Loading role…</h2>
+            <p id="apply-summary-meta" class="application-summary__meta"></p>
             <dl>
                 <dt>Company</dt>
-                <dd><%= selectedJob.company %></dd>
+                <dd id="apply-summary-company"></dd>
                 <dt>Type</dt>
-                <dd>Full-time</dd>
+                <dd id="apply-summary-type"></dd>
                 <dt>Location</dt>
-                <dd><%= selectedJob.workMode %></dd>
+                <dd id="apply-summary-location"></dd>
                 <dt>Pay range</dt>
-                <dd><%= selectedJob.salaryLabel %></dd>
+                <dd id="apply-summary-pay"></dd>
             </dl>
-            <ul class="application-summary__tags">
-                <li>Product design</li>
-                <li>Remote</li>
-                <li>Full-time</li>
-            </ul>
-            <a class="application-summary__view" href="./job-details.html" data-i18n="actions.viewRole">View role</a>
+            <ul id="apply-summary-tags" class="application-summary__tags"></ul>
+            <a id="apply-view-role" class="application-summary__view" href="./job-details.html?id=1" data-i18n="actions.viewRole">View role</a>
             <button class="application-summary__save" type="button" disabled aria-label="Save for later, coming soon">Save for later</button>
         </section>
         <section class="apply-sidebar__note" aria-labelledby="apply-note-title">
@@ -64,34 +61,43 @@
             <p id="application-help" data-i18n="apply.application.help">No cover-letter drama. Keep it simple.</p>
         </header>
 
-        <form class="application-form" action="./apply.html" method="post" aria-describedby="application-help">
+        <form id="application-form" class="application-form" action="./apply.html" method="post" novalidate aria-describedby="application-help">
             <div class="application-form__field">
                 <label for="first-name" data-i18n="form.firstName">First name</label>
-                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Your first name" data-i18n-placeholder="form.firstNamePlaceholder">
+                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required minlength="2" maxlength="80" aria-describedby="firstName-error" placeholder="Your first name" data-i18n-placeholder="form.firstNamePlaceholder">
+                <p id="firstName-error" class="application-form__error" role="alert"></p>
             </div>
             <div class="application-form__field">
                 <label for="last-name" data-i18n="form.lastName">Last name</label>
-                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required placeholder="Your last name" data-i18n-placeholder="form.lastNamePlaceholder">
+                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required minlength="2" maxlength="80" aria-describedby="lastName-error" placeholder="Your last name" data-i18n-placeholder="form.lastNamePlaceholder">
+                <p id="lastName-error" class="application-form__error" role="alert"></p>
             </div>
             <div class="application-form__field">
                 <label for="email" data-i18n="form.email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" data-i18n-placeholder="form.emailPlaceholder">
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error" placeholder="you@example.com" data-i18n-placeholder="form.emailPlaceholder">
+                <p id="email-error" class="application-form__error" role="alert"></p>
             </div>
             <div class="application-form__field">
                 <label for="portfolio" data-i18n="form.portfolio">Portfolio URL</label>
-                <input id="portfolio" name="portfolio" type="url" inputmode="url" placeholder="https://" data-i18n-placeholder="form.portfolioPlaceholder">
+                <input id="portfolio" name="portfolio" type="url" inputmode="url" maxlength="2048" aria-describedby="portfolio-error" placeholder="https://" data-i18n-placeholder="form.portfolioPlaceholder">
+                <p id="portfolio-error" class="application-form__error" role="alert"></p>
             </div>
             <div class="application-form__field">
                 <label for="message" data-i18n="form.message">A few words</label>
-                <textarea id="message" name="message" rows="6" placeholder="Why does this role fit?" data-i18n-placeholder="form.messagePlaceholder"></textarea>
+                <textarea id="message" name="message" rows="6" required minlength="20" maxlength="2000" aria-describedby="message-error" placeholder="Why does this role fit?" data-i18n-placeholder="form.messagePlaceholder"></textarea>
+                <p id="message-error" class="application-form__error" role="alert"></p>
             </div>
             <div class="application-form__footer">
                 <ul class="application-form__tags"><li>Portfolio first</li><li>Short intro</li><li>No fluff</li></ul>
-                <button type="submit" disabled data-i18n="actions.sendApplication">Send application</button>
+                <button id="application-submit" type="submit" disabled data-i18n="actions.sendApplication">Send application</button>
             </div>
         </form>
-        <p class="application__demo u-mt-2">Demo form — submissions will be enabled in Lab 4.</p>
+        <p id="application-status" class="application__status" role="status" aria-live="polite">Loading role before applications are available.</p>
+        <p id="application-success" class="application__success" role="status" aria-live="polite" hidden></p>
+        <p class="application__demo u-mt-2">Demonstration only. Use test data; submissions are stored in the local json-server database.</p>
     </section>
 </main>
+
+<script type="module" src="../src/js/pages/apply.js"></script>
 
 <%- include('../partials/footer.ejs') %>

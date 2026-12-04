@@ -95,3 +95,70 @@
     .apply-layout { padding-block: 36px 64px; }
     .application { padding: 30px; }
 }
+
+
+// Lab 4: accessible validation and submission feedback.
+.apply-hero__status {
+    font-size: 13px;
+    color: a.$color-cream;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.application-form {
+    &__error {
+        font-size: 12px;
+        line-height: 1.4;
+        color: a.$color-error;
+        font-weight: 600;
+    }
+
+    &__error:empty {
+        display: none;
+    }
+
+    input[aria-invalid='true'],
+    textarea[aria-invalid='true'] {
+        border: 1px solid a.$color-error;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    button:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+    }
+}
+
+.application {
+    &__status,
+    &__success {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    &__status {
+        color: a.$color-wine;
+    }
+
+    &__status:empty {
+        display: none;
+    }
+
+    &__success {
+        padding: 18px;
+        border: 1px solid a.$color-border;
+        border-radius: a.$radius-card;
+        background: a.$color-white;
+        color: a.$color-wine;
+        font-weight: 700;
+    }
+
+    &__success[hidden] {
+        display: none;
+    }
+}

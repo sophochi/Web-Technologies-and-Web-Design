@@ -49,7 +49,7 @@ BEM examples: `job-card`, `job-card__title`, `job-card--featured`; utilities and
 
 `npm run check` generates and validates all four pages, checks JS, builds production assets and verifies local links, anchor IDs, WebP, CSS, breakpoints, grid column counts and animations. For visual verification use DevTools at 360, 390, 768, 1280 and 1440 px on all four pages, test keyboard navigation and print preview (Ctrl+P). Compare the desktop and mobile layouts with the original Figma frames. GitHub Actions deploys `dist/` to Pages on push to main. Set Settings → Pages → Source to GitHub Actions.
 
-## Lab 4 — API integration and interactive job listing (steps 4–5)
+## Lab 4 — API integration and interactive job listing (steps 4–6)
 
 Home, Jobs and Job Details fetch demonstration vacancy data using `axios`,
 `ItemService` and the local `json-server`. The dataset (`api/db.json`) contains
@@ -107,5 +107,27 @@ For a public API-backed deployment, host the backend separately and provide
 `VITE_API_BASE_URL` pointing to its full `/topic9` API base at build time.
 Without an accessible backend, the API pages display an error.
 
-Submitting the Apply form (POST), caching, hash routing and optimistic likes
-belong to later Lab 4 steps.
+### Apply form (step 6)
+
+- Open `apply.html?jobId=2` from Job Details to apply for vacancy 2.
+- Apply loads the selected vacancy via `ItemService('jobs').getById(jobId)`.
+- For a direct visit to `apply.html` without a parameter, the demo defaults to job ID 1.
+- Invalid or missing vacancies disable the submit button and show an error.
+- Client-side validation: first and last names 2–80 characters each; a valid
+  email address (up to 254 characters); optional HTTP(S) portfolio URL
+  (up to 2048 characters); required message of 20–2000 characters.
+- Errors are shown beside inputs with `aria-describedby`, `aria-invalid` and
+  live error messages; all fields are re-checked before submitting.
+- On submit, the form sends a POST through `ItemService('applications').create()`
+  to `/api/topic9/applications`, which Vite proxies to the local JSON API.
+- The JSON payload includes `jobId`, candidate fields, `name`, `cvUrl`,
+  `status: 'submitted'`, `date` and `submittedAt`.
+- Duplicate submissions are blocked while the request is pending and after
+  success. A failed request retains the fields, shows an error and allows retry.
+- Success hides the form and displays a confirmation with the returned ID.
+- Demonstration only: `json-server` does not securely store real applications
+  or validate inputs server-side. **Submit fictitious test information only.**
+  A real application would require authentication, server-side validation,
+  rate limits, appropriate security measures and protected storage.
+
+Remaining Lab 4 steps include caching, hash routing and optimistic likes.
