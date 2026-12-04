@@ -1,0 +1,1059 @@
+{
+  "jobs": [
+    {
+      "id": 1,
+      "slug": "senior-product-designer",
+      "title": "Senior Product Designer",
+      "companyId": 1,
+      "company": "NoSanD NoGames",
+      "category": "Design",
+      "level": "Senior",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 80000,
+      "salaryMin": 80000,
+      "salaryMax": 120000,
+      "salaryLabel": "$80k–120k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Design",
+        "Remote",
+        "Figma",
+        "UI/UX"
+      ],
+      "juniorFriendly": false,
+      "featured": true,
+      "likes": 12,
+      "liked": false,
+      "posted": "2026-11-01",
+      "date": "2026-11-01",
+      "description": "Design clear product experiences from discovery through launch.",
+      "responsibilities": [
+        "Design clear product experiences from discovery through launch.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in design.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "frontend-developer",
+      "title": "Frontend Developer",
+      "companyId": 2,
+      "company": "Rozetka",
+      "category": "Engineering",
+      "level": "Mid-level",
+      "location": "Kyiv / Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 70000,
+      "salaryMin": 70000,
+      "salaryMax": 100000,
+      "salaryLabel": "$70k–100k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Remote",
+        "JavaScript",
+        "Junior friendly"
+      ],
+      "juniorFriendly": true,
+      "featured": true,
+      "likes": 9,
+      "liked": false,
+      "posted": "2026-11-05",
+      "date": "2026-11-05",
+      "description": "Build accessible frontend interfaces for an e-commerce product.",
+      "responsibilities": [
+        "Build accessible frontend interfaces for an e-commerce product.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Willingness to learn with support from the team."
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "product-manager",
+      "title": "Product Manager",
+      "companyId": 3,
+      "company": "Ruslan Baginskiy",
+      "category": "Product",
+      "level": "Mid-level",
+      "location": "Europe",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 75000,
+      "salaryMin": 75000,
+      "salaryMax": 110000,
+      "salaryLabel": "$75k–110k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Product",
+        "Hybrid",
+        "Roadmaps"
+      ],
+      "juniorFriendly": false,
+      "featured": true,
+      "likes": 7,
+      "liked": false,
+      "posted": "2026-11-08",
+      "date": "2026-11-08",
+      "description": "Plan product priorities and coordinate cross-functional delivery.",
+      "responsibilities": [
+        "Plan product priorities and coordinate cross-functional delivery.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in product.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "ui-ux-designer",
+      "title": "UI/UX Designer",
+      "companyId": 4,
+      "company": "PixelNest Studio",
+      "category": "Design",
+      "level": "Mid-level",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 55000,
+      "salaryMin": 55000,
+      "salaryMax": 75000,
+      "salaryLabel": "$55k–75k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Design",
+        "Remote",
+        "Figma",
+        "Prototyping"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 5,
+      "liked": false,
+      "posted": "2026-11-10",
+      "date": "2026-11-10",
+      "description": "Design responsive web experiences and test interactive prototypes.",
+      "responsibilities": [
+        "Design responsive web experiences and test interactive prototypes.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in design.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "backend-engineer",
+      "title": "Backend Engineer",
+      "companyId": 5,
+      "company": "Northstar Labs",
+      "category": "Engineering",
+      "level": "Senior",
+      "location": "Warsaw / Hybrid",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 85000,
+      "salaryMin": 85000,
+      "salaryMax": 120000,
+      "salaryLabel": "$85k–120k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Hybrid",
+        "Node.js",
+        "API"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 8,
+      "liked": false,
+      "posted": "2026-11-11",
+      "date": "2026-11-11",
+      "description": "Develop reliable APIs and maintain service integrations.",
+      "responsibilities": [
+        "Develop reliable APIs and maintain service integrations.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "junior-frontend-developer",
+      "title": "Junior Frontend Developer",
+      "companyId": 7,
+      "company": "BrightPath",
+      "category": "Engineering",
+      "level": "Junior",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 38000,
+      "salaryMin": 38000,
+      "salaryMax": 55000,
+      "salaryLabel": "$38k–55k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Remote",
+        "Junior friendly",
+        "HTML",
+        "CSS"
+      ],
+      "juniorFriendly": true,
+      "featured": false,
+      "likes": 3,
+      "liked": false,
+      "posted": "2026-11-12",
+      "date": "2026-11-12",
+      "description": "Build reusable UI components with guidance from senior developers.",
+      "responsibilities": [
+        "Build reusable UI components with guidance from senior developers.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Willingness to learn with support from the team."
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "qa-automation-engineer",
+      "title": "QA Automation Engineer",
+      "companyId": 6,
+      "company": "Orbit Cloud",
+      "category": "Engineering",
+      "level": "Mid-level",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 60000,
+      "salaryMin": 60000,
+      "salaryMax": 90000,
+      "salaryLabel": "$60k–90k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Remote",
+        "Testing",
+        "Automation"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 6,
+      "liked": false,
+      "posted": "2026-11-13",
+      "date": "2026-11-13",
+      "description": "Create automated tests and improve release confidence.",
+      "responsibilities": [
+        "Create automated tests and improve release confidence.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "ux-researcher",
+      "title": "UX Researcher",
+      "companyId": 4,
+      "company": "PixelNest Studio",
+      "category": "Design",
+      "level": "Mid-level",
+      "location": "Kyiv / On-site",
+      "workMode": "On-site",
+      "employmentType": "Full-time",
+      "salary": 58000,
+      "salaryMin": 58000,
+      "salaryMax": 82000,
+      "salaryLabel": "$58k–82k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Design",
+        "Research",
+        "Interviews"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 4,
+      "liked": false,
+      "posted": "2026-11-14",
+      "date": "2026-11-14",
+      "description": "Turn user research findings into actionable design insights.",
+      "responsibilities": [
+        "Turn user research findings into actionable design insights.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in design.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "data-analyst",
+      "title": "Data Analyst",
+      "companyId": 8,
+      "company": "Riverbyte",
+      "category": "Data",
+      "level": "Junior",
+      "location": "Lviv / Hybrid",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 50000,
+      "salaryMin": 50000,
+      "salaryMax": 70000,
+      "salaryLabel": "$50k–70k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Data",
+        "Hybrid",
+        "Junior friendly",
+        "SQL"
+      ],
+      "juniorFriendly": true,
+      "featured": false,
+      "likes": 2,
+      "liked": false,
+      "posted": "2026-11-15",
+      "date": "2026-11-15",
+      "description": "Explore product metrics and build clear reporting dashboards.",
+      "responsibilities": [
+        "Explore product metrics and build clear reporting dashboards.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in data.",
+        "Clear written communication and collaborative problem solving.",
+        "Willingness to learn with support from the team."
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "full-stack-developer",
+      "title": "Full Stack Developer",
+      "companyId": 5,
+      "company": "Northstar Labs",
+      "category": "Engineering",
+      "level": "Senior",
+      "location": "Europe / Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 80000,
+      "salaryMin": 80000,
+      "salaryMax": 115000,
+      "salaryLabel": "$80k–115k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Remote",
+        "JavaScript",
+        "Node.js"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 11,
+      "liked": false,
+      "posted": "2026-11-16",
+      "date": "2026-11-16",
+      "description": "Deliver end-to-end features across frontend and backend services.",
+      "responsibilities": [
+        "Deliver end-to-end features across frontend and backend services.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "junior-product-designer",
+      "title": "Junior Product Designer",
+      "companyId": 10,
+      "company": "BloomTech Studio",
+      "category": "Design",
+      "level": "Junior",
+      "location": "Kyiv / Hybrid",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 40000,
+      "salaryMin": 40000,
+      "salaryMax": 60000,
+      "salaryLabel": "$40k–60k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Design",
+        "Hybrid",
+        "Junior friendly",
+        "Figma"
+      ],
+      "juniorFriendly": true,
+      "featured": false,
+      "likes": 5,
+      "liked": false,
+      "posted": "2026-11-17",
+      "date": "2026-11-17",
+      "description": "Assist with user flows, wireframes and design system updates.",
+      "responsibilities": [
+        "Assist with user flows, wireframes and design system updates.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in design.",
+        "Clear written communication and collaborative problem solving.",
+        "Willingness to learn with support from the team."
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "devops-engineer",
+      "title": "DevOps Engineer",
+      "companyId": 6,
+      "company": "Orbit Cloud",
+      "category": "Engineering",
+      "level": "Senior",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 90000,
+      "salaryMin": 90000,
+      "salaryMax": 135000,
+      "salaryLabel": "$90k–135k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Remote",
+        "Cloud",
+        "CI/CD"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 10,
+      "liked": false,
+      "posted": "2026-11-18",
+      "date": "2026-11-18",
+      "description": "Improve deployment pipelines, observability and infrastructure reliability.",
+      "responsibilities": [
+        "Improve deployment pipelines, observability and infrastructure reliability.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "technical-writer",
+      "title": "Technical Writer",
+      "companyId": 7,
+      "company": "BrightPath",
+      "category": "Content",
+      "level": "Junior",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 45000,
+      "salaryMin": 45000,
+      "salaryMax": 65000,
+      "salaryLabel": "$45k–65k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Content",
+        "Remote",
+        "Junior friendly",
+        "Documentation"
+      ],
+      "juniorFriendly": true,
+      "featured": false,
+      "likes": 4,
+      "liked": false,
+      "posted": "2026-11-19",
+      "date": "2026-11-19",
+      "description": "Write product guides and maintain developer documentation.",
+      "responsibilities": [
+        "Write product guides and maintain developer documentation.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in content.",
+        "Clear written communication and collaborative problem solving.",
+        "Willingness to learn with support from the team."
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "product-marketing-manager",
+      "title": "Product Marketing Manager",
+      "companyId": 10,
+      "company": "BloomTech Studio",
+      "category": "Marketing",
+      "level": "Mid-level",
+      "location": "Kyiv / On-site",
+      "workMode": "On-site",
+      "employmentType": "Full-time",
+      "salary": 72000,
+      "salaryMin": 72000,
+      "salaryMax": 105000,
+      "salaryLabel": "$72k–105k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Marketing",
+        "Product",
+        "Launch"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 6,
+      "liked": false,
+      "posted": "2026-11-20",
+      "date": "2026-11-20",
+      "description": "Prepare product messaging and coordinate release campaigns.",
+      "responsibilities": [
+        "Prepare product messaging and coordinate release campaigns.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in marketing.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "mobile-developer",
+      "title": "Mobile Developer",
+      "companyId": 2,
+      "company": "Rozetka",
+      "category": "Engineering",
+      "level": "Mid-level",
+      "location": "Kyiv / Hybrid",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 70000,
+      "salaryMin": 70000,
+      "salaryMax": 98000,
+      "salaryLabel": "$70k–98k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Hybrid",
+        "Mobile",
+        "React Native"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 7,
+      "liked": false,
+      "posted": "2026-11-21",
+      "date": "2026-11-21",
+      "description": "Build mobile shopping experiences with attention to performance.",
+      "responsibilities": [
+        "Build mobile shopping experiences with attention to performance.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "design-systems-engineer",
+      "title": "Design Systems Engineer",
+      "companyId": 4,
+      "company": "PixelNest Studio",
+      "category": "Design",
+      "level": "Senior",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 85000,
+      "salaryMin": 85000,
+      "salaryMax": 120000,
+      "salaryLabel": "$85k–120k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Design",
+        "Engineering",
+        "Remote",
+        "Components"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 8,
+      "liked": false,
+      "posted": "2026-11-22",
+      "date": "2026-11-22",
+      "description": "Maintain shared design tokens and accessible UI components.",
+      "responsibilities": [
+        "Maintain shared design tokens and accessible UI components.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in design.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "machine-learning-engineer",
+      "title": "Machine Learning Engineer",
+      "companyId": 9,
+      "company": "Kite Analytics",
+      "category": "Data",
+      "level": "Senior",
+      "location": "Europe / Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 105000,
+      "salaryMin": 105000,
+      "salaryMax": 145000,
+      "salaryLabel": "$105k–145k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Data",
+        "Engineering",
+        "Remote",
+        "Python",
+        "ML"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 10,
+      "liked": false,
+      "posted": "2026-11-23",
+      "date": "2026-11-23",
+      "description": "Build and evaluate machine learning pipelines for data products.",
+      "responsibilities": [
+        "Build and evaluate machine learning pipelines for data products.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in data.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "customer-success-specialist",
+      "title": "Customer Success Specialist",
+      "companyId": 7,
+      "company": "BrightPath",
+      "category": "Operations",
+      "level": "Junior",
+      "location": "Kyiv / Hybrid",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 42000,
+      "salaryMin": 42000,
+      "salaryMax": 62000,
+      "salaryLabel": "$42k–62k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Operations",
+        "Hybrid",
+        "Junior friendly",
+        "Communication"
+      ],
+      "juniorFriendly": true,
+      "featured": false,
+      "likes": 2,
+      "liked": false,
+      "posted": "2026-11-24",
+      "date": "2026-11-24",
+      "description": "Help customers adopt a platform and resolve product questions.",
+      "responsibilities": [
+        "Help customers adopt a platform and resolve product questions.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in operations.",
+        "Clear written communication and collaborative problem solving.",
+        "Willingness to learn with support from the team."
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "product-analyst",
+      "title": "Product Analyst",
+      "companyId": 9,
+      "company": "Kite Analytics",
+      "category": "Product",
+      "level": "Mid-level",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 65000,
+      "salaryMin": 65000,
+      "salaryMax": 92000,
+      "salaryLabel": "$65k–92k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Product",
+        "Data",
+        "Remote",
+        "Analytics"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 9,
+      "liked": false,
+      "posted": "2026-11-25",
+      "date": "2026-11-25",
+      "description": "Analyze product funnels and support evidence-based prioritization.",
+      "responsibilities": [
+        "Analyze product funnels and support evidence-based prioritization.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in product.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "web-accessibility-specialist",
+      "title": "Web Accessibility Specialist",
+      "companyId": 4,
+      "company": "PixelNest Studio",
+      "category": "Design",
+      "level": "Mid-level",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 62000,
+      "salaryMin": 62000,
+      "salaryMax": 88000,
+      "salaryLabel": "$62k–88k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Design",
+        "Remote",
+        "Accessibility",
+        "WCAG"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 7,
+      "liked": false,
+      "posted": "2026-11-26",
+      "date": "2026-11-26",
+      "description": "Audit accessible interactions and improve keyboard usability.",
+      "responsibilities": [
+        "Audit accessible interactions and improve keyboard usability.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in design.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "security-engineer",
+      "title": "Security Engineer",
+      "companyId": 5,
+      "company": "Northstar Labs",
+      "category": "Engineering",
+      "level": "Senior",
+      "location": "Warsaw / Hybrid",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 100000,
+      "salaryMin": 100000,
+      "salaryMax": 145000,
+      "salaryLabel": "$100k–145k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Hybrid",
+        "Security",
+        "Cloud"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 12,
+      "liked": false,
+      "posted": "2026-11-27",
+      "date": "2026-11-27",
+      "description": "Improve secure development practices and service protection.",
+      "responsibilities": [
+        "Improve secure development practices and service protection.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "content-designer",
+      "title": "Content Designer",
+      "companyId": 10,
+      "company": "BloomTech Studio",
+      "category": "Design",
+      "level": "Mid-level",
+      "location": "Remote",
+      "workMode": "Remote",
+      "employmentType": "Full-time",
+      "salary": 58000,
+      "salaryMin": 58000,
+      "salaryMax": 79000,
+      "salaryLabel": "$58k–79k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Design",
+        "Remote",
+        "UX Writing",
+        "Content"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 4,
+      "liked": false,
+      "posted": "2026-11-28",
+      "date": "2026-11-28",
+      "description": "Develop clear product language and accessible interface text.",
+      "responsibilities": [
+        "Develop clear product language and accessible interface text.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in design.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "growth-analyst",
+      "title": "Growth Analyst",
+      "companyId": 8,
+      "company": "Riverbyte",
+      "category": "Marketing",
+      "level": "Mid-level",
+      "location": "Lviv / Hybrid",
+      "workMode": "Hybrid",
+      "employmentType": "Full-time",
+      "salary": 57000,
+      "salaryMin": 57000,
+      "salaryMax": 79000,
+      "salaryLabel": "$57k–79k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Marketing",
+        "Hybrid",
+        "Data",
+        "Analytics"
+      ],
+      "juniorFriendly": false,
+      "featured": false,
+      "likes": 3,
+      "liked": false,
+      "posted": "2026-11-29",
+      "date": "2026-11-29",
+      "description": "Measure acquisition experiments and report growth opportunities.",
+      "responsibilities": [
+        "Measure acquisition experiments and report growth opportunities.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in marketing.",
+        "Clear written communication and collaborative problem solving.",
+        "Ability to plan and complete work independently."
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "junior-qa-tester",
+      "title": "Junior QA Tester",
+      "companyId": 6,
+      "company": "Orbit Cloud",
+      "category": "Engineering",
+      "level": "Junior",
+      "location": "Kyiv / On-site",
+      "workMode": "On-site",
+      "employmentType": "Full-time",
+      "salary": 34000,
+      "salaryMin": 34000,
+      "salaryMax": 48000,
+      "salaryLabel": "$34k–48k",
+      "currency": "USD",
+      "salaryPeriod": "year",
+      "tags": [
+        "Engineering",
+        "Testing",
+        "Junior friendly",
+        "QA"
+      ],
+      "juniorFriendly": true,
+      "featured": false,
+      "likes": 1,
+      "liked": false,
+      "posted": "2026-11-30",
+      "date": "2026-11-30",
+      "description": "Test user workflows and document reproducible product issues.",
+      "responsibilities": [
+        "Test user workflows and document reproducible product issues.",
+        "Collaborate with colleagues and share progress through regular reviews.",
+        "Document decisions and improve the quality of delivered work."
+      ],
+      "requirements": [
+        "Practical experience or relevant coursework in engineering.",
+        "Clear written communication and collaborative problem solving.",
+        "Willingness to learn with support from the team."
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "id": 1,
+      "slug": "nosand-nogames",
+      "name": "NoSanD NoGames",
+      "industry": "Product studio",
+      "headquarters": "Remote"
+    },
+    {
+      "id": 2,
+      "slug": "rozetka",
+      "name": "Rozetka",
+      "industry": "E-commerce",
+      "headquarters": "Kyiv / Remote"
+    },
+    {
+      "id": 3,
+      "slug": "ruslan-baginskiy",
+      "name": "Ruslan Baginskiy",
+      "industry": "Fashion and retail",
+      "headquarters": "Europe"
+    },
+    {
+      "id": 4,
+      "slug": "pixelnest-studio",
+      "name": "PixelNest Studio",
+      "industry": "Design technology",
+      "headquarters": "Remote"
+    },
+    {
+      "id": 5,
+      "slug": "northstar-labs",
+      "name": "Northstar Labs",
+      "industry": "Developer tools",
+      "headquarters": "Europe"
+    },
+    {
+      "id": 6,
+      "slug": "orbit-cloud",
+      "name": "Orbit Cloud",
+      "industry": "Cloud software",
+      "headquarters": "Remote"
+    },
+    {
+      "id": 7,
+      "slug": "brightpath",
+      "name": "BrightPath",
+      "industry": "Education technology",
+      "headquarters": "Kyiv"
+    },
+    {
+      "id": 8,
+      "slug": "riverbyte",
+      "name": "Riverbyte",
+      "industry": "Business analytics",
+      "headquarters": "Lviv / Remote"
+    },
+    {
+      "id": 9,
+      "slug": "kite-analytics",
+      "name": "Kite Analytics",
+      "industry": "Data products",
+      "headquarters": "Europe"
+    },
+    {
+      "id": 10,
+      "slug": "bloomtech-studio",
+      "name": "BloomTech Studio",
+      "industry": "Creative software",
+      "headquarters": "Remote"
+    }
+  ]
+}

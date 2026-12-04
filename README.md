@@ -148,12 +148,21 @@ cannot save likes or submissions without a separately hosted backend.
 
 ## Deployment limitations and privacy
 
-**GitHub Pages is a static host; it does not start `json-server`.** A static
-`dist/` build can be published, but API-driven vacancies, likes and
-applications need a separately hosted backend. For such a build, set
-`VITE_API_BASE_URL` to the external backend's complete `/topic9` API base
-URL before building. `vite preview` serves a static build and does not
-provide the development API proxy.
+**GitHub Pages is a static host; it does not start `json-server`.**
+The published `lab4/` path uses a **read-only snapshot** of the 24 fictional
+jobs and 10 fictional companies from `src/js/api/demo-data.json`. Search,
+filters, sorting, pagination, job details and the Jobs hash router work with
+this sample data; a notice at the top identifies the public demo.
+**POST applications and PATCH likes are deliberately rejected** rather than
+pretending to persist data. The optimistic Like interface rolls back after
+the rejected PATCH, and Apply displays an error. For live API-backed
+publishing, host a separate backend and set `VITE_API_BASE_URL` to its
+complete `/topic9` base URL at build time. `vite preview` serves only
+a static build and does not provide the development API proxy.
+
+In Codespaces, `npm run dev` uses the real `api/server.cjs` and saves
+POST/PATCH changes to the local JSON database. The static fixture never
+replaces the live API during development.
 
 `json-server` is intended for coursework demonstrations only. It has no
 production authentication, authorization, server-side input validation,
@@ -168,10 +177,10 @@ succeeds, the expected published URL is:
 
 `https://sophochi.github.io/Web-Technologies-and-Web-Design/lab4/`
 
-Static GitHub Pages publication only verifies the built HTML/CSS/JS. Full
-GET/PATCH/POST functionality requires the local Codespaces API or an
-independently hosted backend. A GitHub Pages address alone is not evidence
-that application POST or optimistic-like PATCH works.
+The public Pages preview supports **read-only GET-style browsing**
+from bundled sample data; live GET/PATCH/POST HTTP testing requires Codespaces
+or an independently hosted backend. A GitHub Pages URL alone is not evidence
+that application POST or optimistic-like PATCH was saved to a server.
 
 For a manual acceptance pass in Codespaces, run `npm ci`,
 `npm run check`, and `npm run dev`; open forwarded port **5173**.
