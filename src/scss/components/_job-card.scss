@@ -27,4 +27,39 @@
     &__tags { @include a.flex(row, center, flex-start, 8px, wrap); list-style: none; }
     &__tag { padding: 5px 10px; background: a.$color-cream; border-radius: 999px; font-size: 12px; }
     &__link { min-height: 32px; margin-top: auto; padding: 5px 13px; text-transform: uppercase; font-size: 11px; }
+
+    &__like {
+        align-self: flex-end;
+        min-height: 34px;
+        padding: 6px 14px;
+        border: 1px solid a.$color-border;
+        border-radius: a.$radius-button;
+        background: a.$color-cream;
+        color: a.$color-wine;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.25;
+        cursor: pointer;
+        transition: background a.$transition-fast, border-color a.$transition-fast;
+
+        &:hover:not(:disabled) {
+            background: a.$color-blush;
+        }
+
+        &[aria-pressed='true'] {
+            background: a.$color-pink;
+            border-color: a.$color-pink;
+        }
+
+        &:disabled {
+            opacity: .65;
+            cursor: progress;
+        }
+
+        &:focus-visible {
+            outline: 3px solid a.$color-pink;
+            outline-offset: 3px;
+        }
+    }
 }

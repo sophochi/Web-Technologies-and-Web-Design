@@ -49,3 +49,20 @@
         display: none !important;
     }
 }
+
+
+.like-status {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 14px;
+    border: 1px solid a.$color-border;
+    border-radius: a.$radius-card;
+    color: a.$color-wine;
+    background: a.$color-white;
+    font-size: 13px;
+    line-height: 1.45;
+
+    &[hidden] {
+        display: none !important;
+    }
+}

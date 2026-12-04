@@ -81,6 +81,30 @@ export class ListView
         this.detailUrl = detailUrl;
         this.itemClass = itemClass;
         this.onLike = onLike;
+        this.likeButtons = new Map();
+    }
+
+    updateLikeButton(button, job)
+    {
+        const pressed = Boolean(job.liked);
+        const count = Number(job.likes) || 0;
+        button.textContent = (pressed ? 'Unlike' : 'Like') + ' (' + count + ')';
+        button.setAttribute('aria-label',
+            (pressed ? 'Unlike ' : 'Like ') + (job.title || 'this role')
+            + ', ' + count + ' likes');
+        button.setAttribute('aria-pressed', String(pressed));
+        button.setAttribute('aria-busy', String(Boolean(job.likePending)));
+        button.disabled = Boolean(job.likePending);
+    }
+
+    updateLike(job)
+    {
+        const button = this.likeButtons.get(Number(job?.id));
+
+        if (button)
+        {
+            this.updateLikeButton(button, job);
+        }
     }
 
     createCard(job)
@@ -150,15 +174,12 @@ export class ListView
 
         if (this.onLike)
         {
-            const like = node(
-                'button',
-                'job-card__like',
-                'Like (' + (Number(job.likes) || 0) + ')'
-            );
+            const like = node('button', 'job-card__like');
             like.setAttribute('type', 'button');
-            like.setAttribute('aria-label', 'Like ' + (job.title || 'this role'));
-            like.setAttribute('aria-pressed', String(Boolean(job.liked)));
+            like.setAttribute('data-like-job-id', String(id));
+            this.updateLikeButton(like, job);
             like.addEventListener('click', () => this.onLike(job, like));
+            this.likeButtons.set(id, like);
             article.append(like);
         }
 
@@ -174,6 +195,7 @@ export class ListView
         }
 
         const fragment = document.createDocumentFragment();
+        this.likeButtons.clear();
 
         if (jobs.length === 0)
         {

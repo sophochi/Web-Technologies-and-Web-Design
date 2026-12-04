@@ -3,6 +3,7 @@ import { ListView } from '../components/ListView.js';
 import { Paginator } from '../components/Paginator.js';
 import { AsyncState } from '../components/AsyncState.js';
 import { HashRouter } from '../core/HashRouter.js';
+import { OptimisticLikes } from '../core/OptimisticLikes.js';
 import {
     JOBS_PER_PAGE,
     readJobsQuery,
@@ -43,6 +44,7 @@ export async function initializeJobsPage()
     const searchForm = document.getElementById('jobs-search-form');
     const filterForm = document.getElementById('jobs-filter-form');
     const list = document.getElementById('job-list');
+    const likeStatus = document.getElementById('jobs-like-status');
     const status = document.getElementById('jobs-status');
     const title = document.getElementById('results-title');
     const summary = document.getElementById('results-summary');
@@ -72,7 +74,50 @@ export async function initializeJobsPage()
     const juniorInput = document.getElementById('filter-junior');
     const categoryInputs = [...filterForm.querySelectorAll('[data-category]')];
     const view = new ListView(list, {
-        detailUrl: job => '#/jobs/' + job.id
+        detailUrl: job => '#/jobs/' + job.id,
+        onLike: job => void likes.toggle(job)
+    });
+
+    const likes = new OptimisticLikes(jobsService, {
+        onChange: job =>
+        {
+            view.updateLike(job);
+
+            if (job.likePending && likeStatus)
+            {
+                likeStatus.hidden = false;
+                likeStatus.textContent = 'Saving reaction for ' + job.title + '…';
+            }
+        },
+        onSuccess: job =>
+        {
+            if (likeStatus)
+            {
+                likeStatus.hidden = false;
+                likeStatus.textContent = job.liked
+                    ? 'Liked ' + job.title + '.'
+                    : 'Removed like from ' + job.title + '.';
+            }
+        },
+        onError: job =>
+        {
+            if (likeStatus)
+            {
+                likeStatus.hidden = false;
+                likeStatus.textContent =
+                    'Could not save the reaction for ' + job.title
+                    + '. Previous value restored.';
+            }
+        },
+        onSettled: () =>
+        {
+            // Resort only after the request settles, preserving the like button
+            // during optimistic updates and preventing stale page ordering.
+            if (loaded && state.sort === 'most-liked')
+            {
+                render();
+            }
+        }
     });
     const listState = new AsyncState(status, {
         region: list,

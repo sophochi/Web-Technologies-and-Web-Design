@@ -49,7 +49,7 @@ BEM examples: `job-card`, `job-card__title`, `job-card--featured`; utilities and
 
 `npm run check` generates and validates all four pages, checks JS, builds production assets and verifies local links, anchor IDs, WebP, CSS, breakpoints, grid column counts and animations. For visual verification use DevTools at 360, 390, 768, 1280 and 1440 px on all four pages, test keyboard navigation and print preview (Ctrl+P). Compare the desktop and mobile layouts with the original Figma frames. GitHub Actions deploys `dist/` to Pages on push to main. Set Settings → Pages → Source to GitHub Actions.
 
-## Lab 4 — API integration and interactive job listing (steps 4–7)
+## Lab 4 — API integration and interactive job listing (steps 4–8)
 
 Home, Jobs and Job Details fetch demonstration vacancy data using `axios`,
 `ItemService` and the local `json-server`. The dataset (`api/db.json`) contains
@@ -162,4 +162,39 @@ Test with `npm run check` or `npm run test:lab4`, and in the browser try
 `jobs.html#/jobs`, `jobs.html#/jobs/2`, `jobs.html#/jobs/999`,
 and `jobs.html#/invalid`.
 
-Remaining Lab 4 work: the bonus optimistic Like action with rollback.
+### Optimistic Like with rollback (bonus, step 8)
+
+- Vacancy cards on **Home** (Featured jobs) and **Jobs** have a Like/Unlike
+  button with an accessible name and pressed state (aria-pressed).
+- Clicking immediately updates the visible like count and pressed state
+  **before** the HTTP response arrives. The button is disabled while its
+  request is in flight to prevent duplicate clicks for the same vacancy.
+- OptimisticLikes sends PATCH via ItemService('jobs').update(id,
+  { likes, liked }) to /api/topic9/jobs/:id. Success retains the update.
+- On an HTTP error or an inconsistent response, the original likes and liked
+  values are restored, the button is re-enabled, and an accessible message
+  explains the rollback. This works for Like and Unlike.
+- Successful PATCH invalidates the cached vacancy GET results. Sorting by
+  most-liked is recalculated when a request settles; filters and pagination
+  remain available. Hash routing and standalone role details are unchanged.
+- tests/lab4-likes.test.mjs covers optimistic updates, success, failure,
+  rollback, unlike, duplicate clicks, invalid responses and button rendering.
+
+**Demo limitation:** api/db.json has a single global liked flag per vacancy,
+not a per-user reaction. Other visitors to the local API share the state,
+and the JSON API has no authentication or concurrency-safe counter. A
+network error only rolls back the client display; in rare cases a server
+may have processed the request even if its response was lost.
+
+### Test the bonus locally
+
+1. Run npm run dev in Codespaces and open the forwarded port 5173.
+2. In Jobs, click Like. The number increases immediately and is persisted
+   by the local JSON server on port 5174. Click Unlike to reverse it.
+3. To demonstrate rollback, load Jobs first, open DevTools > Network,
+   select Offline, then click Like. The visible count changes immediately
+   and restores the original value when the PATCH fails.
+4. Restore Online in DevTools after the demonstration.
+5. Run npm run check to execute all Lab 4 tests and build checks.
+
+Use only fictitious data in this demonstration.
