@@ -9,6 +9,13 @@ on:
       - lab3
       - lab4
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Validate JOBLY Lab 4
+    types:
+      - completed
+    branches:
+      - lab4
 
 permissions:
   contents: read
@@ -21,6 +28,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
 
     steps:
