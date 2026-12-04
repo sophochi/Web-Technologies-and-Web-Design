@@ -121,10 +121,13 @@ The isolated API test never modifies the repository's original `api/db.json`.
 A test failure exits non-zero and fails CI. The workflow
 `.github/workflows/lab4-check.yml` runs `npm ci` and `npm run check`
 on pushes and pull requests targeting `lab4`, and on manual dispatch.
-Successful validation runs upload the generated `dist/` directory as a
-GitHub Actions artifact. The separate `.github/workflows/deploy.yml` workflow
-also runs `npm run check` before publishing the HTML builds of `lab2`,
-`lab3` and `lab4` to GitHub Pages under separate paths.
+Successful Lab 4 validation runs upload the generated `dist/`
+directory as a GitHub Actions artifact. The deployment workflow on the
+default `main` branch listens for a **successful Lab 4 validation run**,
+re-checks the latest `lab4` code with `npm run check`, and publishes the
+HTML builds of `lab2`, `lab3` and `lab4` to separate GitHub Pages paths.
+Publishing from `main` avoids GitHub Pages environment restrictions on
+the `lab4` branch.
 
 To run all functions with a real JSON API, use `npm run dev` in Codespaces.
 The API server is `api/server.cjs` and binds to port **5174**; Vite proxies
