@@ -121,8 +121,16 @@ The isolated API test never modifies the repository's original `api/db.json`.
 A test failure exits non-zero and fails CI. The workflow
 `.github/workflows/lab4-check.yml` runs `npm ci` and `npm run check`
 on pushes and pull requests targeting `lab4`, and on manual dispatch.
-Successful runs also upload the generated `dist/` directory as an
-Actions artifact for inspection. Lab 4 CI does **not** deploy to Pages.
+Successful validation runs upload the generated `dist/` directory as a
+GitHub Actions artifact. The separate `.github/workflows/deploy.yml` workflow
+also runs `npm run check` before publishing the HTML builds of `lab2`,
+`lab3` and `lab4` to GitHub Pages under separate paths.
+
+To run all functions with a real JSON API, use `npm run dev` in Codespaces.
+The API server is `api/server.cjs` and binds to port **5174**; Vite proxies
+the same-origin `/api/topic9/*` requests from port **5173**.
+GitHub Pages does **not** execute the JSON API backend; its static deployment
+cannot save likes or submissions without a separately hosted backend.
 
 ### Manual browser checklist
 
@@ -151,6 +159,26 @@ provide the development API proxy.
 production authentication, authorization, server-side input validation,
 per-user likes, concurrency-safe counters or protected applicant storage.
 Do not submit real names, contact information, portfolios or applications.
+
+## Lab 4 publication / acceptance checks
+
+The `lab4` branch is published via GitHub Actions without merging it into
+`lab3` or replacing prior laboratory versions. When the Pages deployment
+succeeds, the expected published URL is:
+
+`https://sophochi.github.io/Web-Technologies-and-Web-Design/lab4/`
+
+Static GitHub Pages publication only verifies the built HTML/CSS/JS. Full
+GET/PATCH/POST functionality requires the local Codespaces API or an
+independently hosted backend. A GitHub Pages address alone is not evidence
+that application POST or optimistic-like PATCH works.
+
+For a manual acceptance pass in Codespaces, run `npm ci`,
+`npm run check`, and `npm run dev`; open forwarded port **5173**.
+Check Home's featured cards, combined Jobs filters and pagination, the
+`#/jobs/2` hash route, individual Job Details, Apply validation and a
+**fictional** POST, and Like/Unlike with a forced network failure to verify
+rollback. Inspect Network requests for HTTP 200/201 and PATCH persistence.
 
 ## Branches
 
