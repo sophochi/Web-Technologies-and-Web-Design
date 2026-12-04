@@ -55,6 +55,12 @@ jobs:
 
               npm ci
 
+              # The API-backed Lab 4 must pass all Node, HTTP and build checks
+              # before its static assets are included in the Pages site.
+              if [ "$LAB" = "lab4" ]; then
+                npm run check
+              fi
+
               if node -e "process.exit(require('./package.json').scripts.styles ? 0 : 1)"; then
                 npm run styles
               fi
