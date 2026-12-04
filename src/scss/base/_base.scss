@@ -2,13 +2,13 @@
 
 html {
     min-width: 320px;
-    background: a.$color-cream;
+    background: var(--color-cream);
 }
 
 body {
     min-height: 100vh;
-    color: a.$color-wine;
-    background: a.$color-cream;
+    color: var(--color-wine);
+    background: var(--color-cream);
     @include a.type(a.$font-body, 16px, 1.5, 400);
 }
 
@@ -22,6 +22,6 @@ main {
 }
 
 ::selection {
-    color: a.$color-wine;
-    background: a.$color-pink;
+    color: var(--color-wine);
+    background: var(--color-pink);
 }

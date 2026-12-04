@@ -3,12 +3,14 @@
     description: 'Application form for the Senior Product Designer role.'
 }) %>
 
+<%- include('../partials/header.ejs', { variant: 'apply' }) %>
+
+<main class="apply-page">
 <section class="apply-hero u-animate-fade" aria-labelledby="apply-hero-title">
     <picture class="apply-hero__media">
         <source type="image/webp" srcset="/assets/images/apply-hero-512.webp 512w, /assets/images/apply-hero-1024.webp 1024w" sizes="100vw">
         <img src="/assets/images/apply-hero-1024.jpg" srcset="/assets/images/apply-hero-512.jpg 512w, /assets/images/apply-hero-1024.jpg 1024w" sizes="100vw" width="1024" height="434" alt="Startup team collaborating in a creative office" decoding="async">
     </picture>
-    <%- include('../partials/header.ejs', { variant: 'apply' }) %>
     <div class="apply-hero__content">
         <p class="apply-hero__eyebrow" data-i18n="apply.eyebrow">Apply for</p>
         <h1 id="apply-hero-title" data-i18n="apply.title">Product Designer</h1>
@@ -21,7 +23,7 @@
     </div>
 </section>
 
-<main class="apply-layout">
+<div class="apply-layout">
     <aside class="apply-sidebar" aria-labelledby="summary-title">
         <section class="application-summary u-animate-appear">
             <p class="application-summary__eyebrow">Role</p>
@@ -92,6 +94,7 @@
         </form>
         <p class="application__demo u-mt-2">Demo form — submissions will be enabled in Lab 4.</p>
     </section>
+</div>
 </main>
 
 <%- include('../partials/footer.ejs') %>
