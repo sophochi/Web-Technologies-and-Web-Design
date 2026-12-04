@@ -53,6 +53,9 @@
     }
 
     &--apply {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 6;
         background: transparent;
         color: a.$color-white;
         & .site-header__brand,

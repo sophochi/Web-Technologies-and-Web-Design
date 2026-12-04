@@ -195,10 +195,26 @@ export async function initializeApplyPage({
 
     if (retryButton)
     {
-        retryButton.onclick = () => void loadRole();
+        retryButton.addEventListener('click', () => void loadRole());
     }
 
     await loadRole();
+
+    // Native HTML validity feedback complements the Lab 4 JavaScript checks.
+    form.addEventListener('invalid', event =>
+    {
+        const field = event.target;
+        const name = field?.name;
+
+        if (!APPLICATION_FIELDS.includes(name))
+        {
+            return;
+        }
+
+        const { errors } = validateApplication(formValues());
+        showFieldError(name, errors[name] || field.validationMessage || 'Invalid field value.');
+        status.textContent = 'Correct the highlighted fields before submitting.';
+    }, true);
 
     form.addEventListener('submit', async event =>
     {

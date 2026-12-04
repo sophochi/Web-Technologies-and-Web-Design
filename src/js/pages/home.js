@@ -21,7 +21,7 @@ async function loadFeaturedJobs()
 
     if (retry)
     {
-        retry.onclick = () => void loadFeaturedJobs();
+        retry.addEventListener('click', () => void loadFeaturedJobs());
     }
 
     const listView = new ListView(container, {

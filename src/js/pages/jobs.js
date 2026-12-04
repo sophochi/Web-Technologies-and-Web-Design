@@ -375,7 +375,7 @@ export async function initializeJobsPage()
 
     if (detailRetry)
     {
-        detailRetry.onclick = () => void router.dispatch();
+        detailRetry.addEventListener('click', () => void router.dispatch());
     }
 
     async function loadCatalogue()
@@ -405,7 +405,7 @@ export async function initializeJobsPage()
 
     if (retryButton)
     {
-        retryButton.onclick = () => void loadCatalogue();
+        retryButton.addEventListener('click', () => void loadCatalogue());
     }
 
     syncControls();

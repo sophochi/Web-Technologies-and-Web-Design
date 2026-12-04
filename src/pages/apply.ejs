@@ -3,12 +3,14 @@
     description: 'Apply for a startup job with JOBLY.'
 }) %>
 
+<%- include('../partials/header.ejs', { variant: 'apply' }) %>
+
+<main class="apply-page">
 <section class="apply-hero u-animate-fade" aria-labelledby="apply-hero-title">
     <picture class="apply-hero__media">
         <source type="image/webp" srcset="/assets/images/apply-hero-512.webp 512w, /assets/images/apply-hero-1024.webp 1024w" sizes="100vw">
         <img src="/assets/images/apply-hero-1024.jpg" srcset="/assets/images/apply-hero-512.jpg 512w, /assets/images/apply-hero-1024.jpg 1024w" sizes="100vw" width="1024" height="434" alt="Startup team collaborating in a creative office" decoding="async">
     </picture>
-    <%- include('../partials/header.ejs', { variant: 'apply' }) %>
     <div class="apply-hero__content">
         <p class="apply-hero__eyebrow" data-i18n="apply.eyebrow">Apply for</p>
         <h1 id="apply-hero-title">Loading role…</h1>
@@ -23,7 +25,7 @@
     </div>
 </section>
 
-<main class="apply-layout">
+<div class="apply-layout">
     <aside class="apply-sidebar" aria-labelledby="summary-title">
         <section class="application-summary u-animate-appear">
             <p class="application-summary__eyebrow">Role</p>
@@ -62,7 +64,7 @@
             <p id="application-help" data-i18n="apply.application.help">No cover-letter drama. Keep it simple.</p>
         </header>
 
-        <form id="application-form" class="application-form" action="./apply.html" method="post" novalidate aria-describedby="application-help">
+        <form id="application-form" class="application-form" action="./apply.html" method="post" aria-describedby="application-help">
             <div class="application-form__field">
                 <label for="first-name" data-i18n="form.firstName">First name</label>
                 <input id="first-name" name="firstName" type="text" autocomplete="given-name" required minlength="2" maxlength="80" aria-describedby="firstName-error" placeholder="Your first name" data-i18n-placeholder="form.firstNamePlaceholder">
@@ -97,6 +99,7 @@
         <p id="application-success" class="application__success" role="status" aria-live="polite" hidden></p>
         <p class="application__demo u-mt-2">Demonstration only. Use test data; submissions are stored in the local json-server database.</p>
     </section>
+</div>
 </main>
 
 <script type="module" src="../src/js/pages/apply.js"></script>

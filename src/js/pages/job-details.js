@@ -133,7 +133,7 @@ async function loadJobDetails()
 
     if (retry)
     {
-        retry.onclick = () => void loadJobDetails();
+        retry.addEventListener('click', () => void loadJobDetails());
     }
 
     article.hidden = true;

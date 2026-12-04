@@ -1,6 +1,11 @@
 @use '../abstracts' as a;
 
+// Runtime theme tokens complement the SCSS design system.
 :root {
     color-scheme: light;
-    accent-color: a.$color-pink;
+    --color-wine: #{a.$color-wine};
+    --color-cream: #{a.$color-cream};
+    --color-pink: #{a.$color-pink};
+    --color-graphite: #{a.$color-graphite};
+    accent-color: var(--color-pink);
 }

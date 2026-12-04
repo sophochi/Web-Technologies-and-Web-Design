@@ -4,6 +4,7 @@
     position: relative;
     isolation: isolate;
     min-height: 330px;
+    padding-top: 112px; // room for the overlaid site header on narrow screens
     overflow: hidden;
     color: a.$color-cream;
     background: a.$color-wine;
@@ -11,7 +12,6 @@
     &__media, &__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
     &__media img { object-fit: cover; object-position: center; }
     &::after { content: ''; position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, rgb(48 27 28 / 83%),rgb(60 31 33 / 62%)); }
-    .site-header { z-index: 2; }
     &__content { @include a.page-padding; position: relative; z-index: 1; display: grid; gap: 14px; justify-items: start; max-width: 900px; padding-block: 34px 40px; }
     &__eyebrow { padding: 6px 12px; background: a.$color-cream; color: a.$color-wine; text-transform: uppercase; font-size: 11px; font-weight: 650; }
     h1 { color: a.$color-cream; font-size: clamp(32px, 5.4vw, 70px); line-height: .98; }
@@ -22,6 +22,7 @@
     &__tags li:nth-child(3) { background: a.$color-white; }
     @include a.tablet {
         min-height: 340px;
+        padding-top: 82px;
     }
     @include a.desktop {
         min-height: 360px;

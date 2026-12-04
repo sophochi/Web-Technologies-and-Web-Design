@@ -94,7 +94,12 @@ test('Apply EJS has a live form, accessible error fields and an API entry point'
     assert.ok(template.includes('id="application-form"'));
     assert.ok(template.includes('id="application-submit"'));
     assert.ok(template.includes('method="post"'));
+    assert.ok(!template.includes('novalidate'));
+    assert.match(template, /<main class="apply-page">[\s\S]*<div class="apply-layout">/);
     assert.ok(template.includes('src="../src/js/pages/apply.js"'));
+
+    const script = await readFile(new URL('../src/js/pages/apply.js', import.meta.url), 'utf8');
+    assert.match(script, /form\.addEventListener\('invalid'/);
 
     for (const name of ['firstName', 'lastName', 'email', 'portfolio', 'message'])
     {
