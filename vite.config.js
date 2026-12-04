@@ -24,7 +24,7 @@ export default defineConfig(({ command, isPreview }) => ({
         strictPort: true,
         proxy: {
             "/api": {
-                target: "http://127.0.0.1:5174",
+                target: "http://localhost:5174",
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/api(?=\/|$)/, "")
             }
