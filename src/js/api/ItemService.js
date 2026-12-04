@@ -1,4 +1,5 @@
 import { api } from './http.js';
+import { sharedRequestCache } from '../core/RequestCache.js';
 
 const SORT_FIELDS = new Set([
     'date', 'posted', 'title', 'name', 'salaryMin', 'salaryMax', 'likes'
@@ -33,7 +34,9 @@ function objectPayload(value)
 
 export class ItemService
 {
-    constructor(resource = 'jobs', client = api)
+    constructor(resource = 'jobs', client = api, {
+        cache = client === api ? sharedRequestCache : null
+    } = {})
     {
         if (typeof resource !== 'string' || !/^[a-z][a-z-]*$/.test(resource))
         {
@@ -47,6 +50,8 @@ export class ItemService
 
         this.resource = resource;
         this.client = client;
+        // Cache public vacancy/company GET requests only; never cache applications.
+        this.cache = resource === 'jobs' || resource === 'companies' ? cache : null;
     }
 
     async list({
@@ -115,45 +120,69 @@ export class ItemService
             }
         }
 
-        const response = await this.client.get('/' + this.resource, {
-            params,
-            signal
-        });
-
-        if (!Array.isArray(response.data))
+        const fetchList = async () =>
         {
-            throw new TypeError('Expected an array from the list endpoint.');
-        }
+            const response = await this.client.get('/' + this.resource, {
+                params,
+                signal
+            });
 
-        const headerTotal = response.headers?.get?.('x-total-count')
-            ?? response.headers?.['x-total-count'];
+            if (!Array.isArray(response.data))
+            {
+                throw new TypeError('Expected an array from the list endpoint.');
+            }
 
-        const total = headerTotal === undefined || headerTotal === null
-            ? response.data.length
-            : Number(headerTotal);
+            const headerTotal = response.headers?.get?.('x-total-count')
+                ?? response.headers?.['x-total-count'];
 
-        if (!Number.isSafeInteger(total) || total < 0)
-        {
-            throw new TypeError('Invalid X-Total-Count response header.');
-        }
+            const total = headerTotal === undefined || headerTotal === null
+                ? response.data.length
+                : Number(headerTotal);
 
-        return {
-            items: response.data,
-            page: currentPage,
-            limit: pageSize,
-            total,
-            totalPages: Math.ceil(total / pageSize)
+            if (!Number.isSafeInteger(total) || total < 0)
+            {
+                throw new TypeError('Invalid X-Total-Count response header.');
+            }
+
+            return {
+                items: response.data,
+                page: currentPage,
+                limit: pageSize,
+                total,
+                totalPages: Math.ceil(total / pageSize)
+            };
         };
+
+        if (this.cache && !signal)
+        {
+            const key = this.resource + ':list:' + JSON.stringify(params);
+            return this.cache.getOrLoad(key, fetchList);
+        }
+
+        return fetchList();
     }
 
     async getById(id, { signal } = {})
     {
         const itemId = positiveInteger(id, 'id');
-        const response = await this.client.get('/' + this.resource + '/' + itemId, {
-            signal
-        });
+        const fetchItem = async () =>
+        {
+            const response = await this.client.get('/' + this.resource + '/' + itemId, {
+                signal
+            });
 
-        return response.data;
+            return response.data;
+        };
+
+        if (this.cache && !signal)
+        {
+            return this.cache.getOrLoad(
+                this.resource + ':item:' + itemId,
+                fetchItem
+            );
+        }
+
+        return fetchItem();
     }
 
     async create(payload, { signal } = {})
@@ -164,6 +193,7 @@ export class ItemService
             { signal }
         );
 
+        this.cache?.invalidatePrefix(this.resource + ':');
         return response.data;
     }
 
@@ -176,6 +206,7 @@ export class ItemService
             { signal }
         );
 
+        this.cache?.invalidatePrefix(this.resource + ':');
         return response.data;
     }
 }

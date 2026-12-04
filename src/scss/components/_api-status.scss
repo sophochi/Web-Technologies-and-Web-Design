@@ -21,3 +21,31 @@
     max-width: 1200px;
     margin: 24px auto;
 }
+
+
+.api-retry {
+    justify-self: start;
+    width: fit-content;
+    padding: 9px 18px;
+    border: 1px solid a.$color-wine;
+    border-radius: 999px;
+    background: a.$color-white;
+    color: a.$color-wine;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+        background: a.$color-blush;
+    }
+
+    &:focus-visible {
+        outline: 3px solid a.$color-pink;
+        outline-offset: 3px;
+    }
+
+    &[hidden] {
+        display: none !important;
+    }
+}

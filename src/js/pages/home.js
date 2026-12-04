@@ -1,5 +1,6 @@
 import { ItemService } from '../api/ItemService.js';
 import { ListView } from '../components/ListView.js';
+import { AsyncState } from '../components/AsyncState.js';
 
 const jobsService = new ItemService('jobs');
 
@@ -13,8 +14,15 @@ async function loadFeaturedJobs()
         return;
     }
 
-    status.hidden = false;
-    status.textContent = 'Loading featured jobs…';
+    const retry = document.getElementById('featured-retry');
+    const viewState = new AsyncState(status, { region: container, retryButton: retry });
+
+    if (retry)
+    {
+        retry.onclick = () => void loadFeaturedJobs();
+    }
+
+    viewState.loading('Loading featured jobs…');
 
     try
     {
@@ -43,13 +51,19 @@ async function loadFeaturedJobs()
             element.textContent = count + (count === 1 ? ' role' : ' roles');
         }
 
-        status.textContent = '';
-        status.hidden = true;
+        if (featured.length === 0)
+        {
+            viewState.empty('No featured vacancies are available.');
+        }
+        else
+        {
+            viewState.ready();
+        }
     }
     catch (error)
     {
         container.replaceChildren();
-        status.textContent = 'Featured jobs could not be loaded. Start the local API on port 5174 and reload the page.';
+        viewState.error('Featured jobs could not be loaded. Check the local API connection.');
         console.error('JOBLY: failed to load featured jobs', error);
     }
 }

@@ -56,6 +56,7 @@ export class ListView
 {
     constructor(container, {
         detailHref = './job-details.html',
+        detailUrl = null,
         itemClass = 'jobs-results__item',
         onLike = null
     } = {})
@@ -71,7 +72,13 @@ export class ListView
         }
 
         this.container = container;
+        if (detailUrl !== null && typeof detailUrl !== 'function')
+        {
+            throw new TypeError('detailUrl must be a function or null.');
+        }
+
         this.detailHref = detailHref;
+        this.detailUrl = detailUrl;
         this.itemClass = itemClass;
         this.onLike = onLike;
     }
@@ -138,7 +145,7 @@ export class ListView
         article.append(tags);
 
         const link = node('a', 'job-card__link', 'View role');
-        link.setAttribute('href', this.detailHref + '?id=' + id);
+        link.setAttribute('href', this.detailUrl ? this.detailUrl(job) : this.detailHref + '?id=' + id);
         article.append(link);
 
         if (this.onLike)

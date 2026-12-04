@@ -49,7 +49,7 @@ BEM examples: `job-card`, `job-card__title`, `job-card--featured`; utilities and
 
 `npm run check` generates and validates all four pages, checks JS, builds production assets and verifies local links, anchor IDs, WebP, CSS, breakpoints, grid column counts and animations. For visual verification use DevTools at 360, 390, 768, 1280 and 1440 px on all four pages, test keyboard navigation and print preview (Ctrl+P). Compare the desktop and mobile layouts with the original Figma frames. GitHub Actions deploys `dist/` to Pages on push to main. Set Settings → Pages → Source to GitHub Actions.
 
-## Lab 4 — API integration and interactive job listing (steps 4–6)
+## Lab 4 — API integration and interactive job listing (steps 4–7)
 
 Home, Jobs and Job Details fetch demonstration vacancy data using `axios`,
 `ItemService` and the local `json-server`. The dataset (`api/db.json`) contains
@@ -130,4 +130,36 @@ Without an accessible backend, the API pages display an error.
   A real application would require authentication, server-side validation,
   rate limits, appropriate security measures and protected storage.
 
-Remaining Lab 4 steps include caching, hash routing and optimistic likes.
+### Cache, loading/error states and hash router (step 7)
+
+- `src/js/core/RequestCache.js` holds public GET responses **in memory** for
+  60 seconds; simultaneous identical GETs share one request. Cache entries
+  expire, failed requests are not cached, and successful POST/PATCH on the
+  same resource invalidate its cached items and lists.
+- `ItemService` caches GETs for `jobs` and `companies` by query parameters
+  and ID. Application data is **never cached**. Caching is per open page/tab
+  and does not survive a full page reload.
+- `src/js/components/AsyncState.js` manages accessible loading, success,
+  empty and error statuses, plus Retry controls, on Home, Jobs, Details
+  and Apply's role-loading step. The Apply submit form separately shows
+  sending, success and POST errors.
+- `src/js/core/HashRouter.js` routes the **Jobs page** without a page reload.
+  It supports `jobs.html#/jobs` (list) and `jobs.html#/jobs/2` (vacancy 2
+  preview). The browser Back/Forward buttons work through `hashchange`,
+  and unknown routes show an error. Legacy anchors such as `#company-filter`
+  still display the list.
+- Clicking **View role** on Jobs opens a hash-routed preview containing
+  job details and links to Apply and to the full separate details page.
+  Home and the standalone `job-details.html?id=2` continue working as before.
+- Switching routes while an API request is pending cannot display stale
+  details over a newer route.
+
+**Note:** The hash router is scoped to Jobs because this project still has
+four separate EJS-generated HTML pages (Lab 2/3 requirement). It does not
+turn all four pages into a single-page application.
+
+Test with `npm run check` or `npm run test:lab4`, and in the browser try
+`jobs.html#/jobs`, `jobs.html#/jobs/2`, `jobs.html#/jobs/999`,
+and `jobs.html#/invalid`.
+
+Remaining Lab 4 work: the bonus optimistic Like action with rollback.

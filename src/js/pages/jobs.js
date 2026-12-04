@@ -1,6 +1,8 @@
 import { ItemService } from '../api/ItemService.js';
 import { ListView } from '../components/ListView.js';
 import { Paginator } from '../components/Paginator.js';
+import { AsyncState } from '../components/AsyncState.js';
+import { HashRouter } from '../core/HashRouter.js';
 import {
     JOBS_PER_PAGE,
     readJobsQuery,
@@ -49,10 +51,17 @@ export async function initializeJobsPage()
     const sortSelect = document.getElementById('sort-order');
     const newestToggle = document.getElementById('filter-newest');
     const resetButton = document.getElementById('clear-filters');
+    const retryButton = document.getElementById('jobs-retry');
+    const resultsSection = document.getElementById('jobs-results-section');
+    const detailSection = document.getElementById('jobs-route-detail');
+    const detailContent = document.getElementById('route-detail-content');
+    const detailStatus = document.getElementById('route-detail-status');
+    const detailRetry = document.getElementById('route-detail-retry');
 
     if (!searchForm || !filterForm || !list || !status || !title
         || !summary || !pagination || !companySelect || !sortSelect
-        || !newestToggle || !resetButton)
+        || !newestToggle || !resetButton || !resultsSection
+        || !detailSection || !detailContent || !detailStatus)
     {
         return;
     }
@@ -62,11 +71,22 @@ export async function initializeJobsPage()
     const remoteInput = document.getElementById('filter-remote');
     const juniorInput = document.getElementById('filter-junior');
     const categoryInputs = [...filterForm.querySelectorAll('[data-category]')];
-    const view = new ListView(list);
+    const view = new ListView(list, {
+        detailUrl: job => '#/jobs/' + job.id
+    });
+    const listState = new AsyncState(status, {
+        region: list,
+        retryButton
+    });
+    const routeState = new AsyncState(detailStatus, {
+        region: detailContent,
+        retryButton: detailRetry
+    });
 
     let state = readJobsQuery(window.location.search);
     let jobs = [];
     let loaded = false;
+    let activeRouteVersion = 0;
 
     const paginator = new Paginator(pagination, page =>
     {
@@ -148,10 +168,14 @@ export async function initializeJobsPage()
             ? 'No matching roles'
             : 'Showing ' + current.first + '–' + current.last + ' of ' + current.total;
 
-        status.hidden = current.total !== 0;
-        status.textContent = current.total === 0
-            ? 'No vacancies match these filters. Try a broader search.'
-            : '';
+        if (current.total === 0)
+        {
+            listState.empty('No vacancies match these filters. Try a broader search.');
+        }
+        else
+        {
+            listState.ready();
+        }
     }
 
     function applyControls()
@@ -205,30 +229,143 @@ export async function initializeJobsPage()
         render();
     });
 
-    syncControls();
-    status.hidden = false;
-    status.textContent = 'Loading available jobs…';
-    summary.textContent = '';
-    resetButton.disabled = true;
+    function setRouteText(id, value)
+    {
+        const element = document.getElementById(id);
 
-    try
-    {
-        jobs = await getCatalogue();
-        loaded = true;
-        resetButton.disabled = false;
-        render();
+        if (element)
+        {
+            element.textContent = String(value ?? '');
+        }
     }
-    catch (error)
+
+    function renderRouteJob(job)
     {
-        list.replaceChildren();
-        pagination.replaceChildren();
-        title.textContent = 'Startup roles';
+        setRouteText('route-detail-company', job.company);
+        setRouteText('route-detail-title', job.title);
+        setRouteText(
+            'route-detail-work',
+            [job.level, job.workMode, job.employmentType].filter(Boolean).join(' · ')
+        );
+        setRouteText('route-detail-location', job.location);
+        setRouteText('route-detail-salary', job.salaryLabel);
+        setRouteText('route-detail-description', job.description);
+
+        const requirements = document.getElementById('route-detail-requirements');
+        const fragment = document.createDocumentFragment();
+
+        for (const requirement of Array.isArray(job.requirements) ? job.requirements : [])
+        {
+            const item = document.createElement('li');
+            item.textContent = String(requirement);
+            fragment.append(item);
+        }
+
+        requirements.replaceChildren(fragment);
+        document.getElementById('route-detail-apply').href = './apply.html?jobId=' + job.id;
+        document.getElementById('route-detail-full').href = './job-details.html?id=' + job.id;
+    }
+
+    async function showRoute(route)
+    {
+        const requestVersion = ++activeRouteVersion;
+
+        if (route.name === 'list')
+        {
+            resultsSection.hidden = false;
+            detailSection.hidden = true;
+            document.title = 'Startup jobs — JOBLY';
+            return;
+        }
+
+        resultsSection.hidden = true;
+        detailSection.hidden = false;
+        detailContent.hidden = true;
+
+        if (route.name === 'not-found')
+        {
+            setRouteText('route-detail-title', 'Unknown route');
+            routeState.empty('Unknown route. Return to the vacancies list.');
+            return;
+        }
+
+        routeState.loading('Loading role preview…');
+
+        try
+        {
+            const job = await jobsService.getById(route.id);
+
+            // An older request must never replace a newer hash route.
+            if (requestVersion !== activeRouteVersion)
+            {
+                return;
+            }
+
+            if (!job || Number(job.id) !== route.id)
+            {
+                throw new Error('Unexpected vacancy returned by the API.');
+            }
+
+            renderRouteJob(job);
+            detailContent.hidden = false;
+            document.title = job.title + ' — JOBLY';
+            routeState.ready();
+        }
+        catch (error)
+        {
+            if (requestVersion !== activeRouteVersion)
+            {
+                return;
+            }
+
+            routeState.error(error.response?.status === 404
+                ? 'This vacancy was not found.'
+                : 'Role preview could not be loaded. Check the API connection.');
+            if (detailRetry && error.response?.status === 404) detailRetry.hidden = true;
+            console.error('JOBLY: hash route preview failed', error);
+        }
+    }
+
+    const router = new HashRouter(route => void showRoute(route), window);
+
+    if (detailRetry)
+    {
+        detailRetry.onclick = () => void router.dispatch();
+    }
+
+    async function loadCatalogue()
+    {
+        loaded = false;
+        resetButton.disabled = true;
+        listState.loading('Loading available jobs…');
         summary.textContent = '';
-        status.hidden = false;
-        status.textContent = 'Jobs could not be loaded. Check that json-server is running on port 5174.';
-        console.error('JOBLY: failed to load jobs', error);
-        return;
+
+        try
+        {
+            jobs = await getCatalogue();
+            loaded = true;
+            resetButton.disabled = false;
+            render();
+        }
+        catch (error)
+        {
+            list.replaceChildren();
+            pagination.replaceChildren();
+            title.textContent = 'Startup roles';
+            summary.textContent = '';
+            listState.error('Jobs could not be loaded. Check the API connection.');
+            console.error('JOBLY: failed to load jobs', error);
+        }
     }
+
+    if (retryButton)
+    {
+        retryButton.onclick = () => void loadCatalogue();
+    }
+
+    syncControls();
+    router.start();
+    await loadCatalogue();
 
     try
     {

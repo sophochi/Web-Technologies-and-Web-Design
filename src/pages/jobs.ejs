@@ -49,7 +49,7 @@
         </div>
     </section>
 
-    <section class="jobs-results" aria-labelledby="results-title">
+    <section id="jobs-results-section" class="jobs-results" aria-labelledby="results-title">
         <form id="jobs-filter-form" class="filters" action="./jobs.html" method="get">
             <fieldset>
                 <legend data-i18n="jobs.filters.legend">Filter</legend>
@@ -95,9 +95,31 @@
         </header>
 
         <p id="jobs-status" class="api-status" role="status" aria-live="polite">Loading available jobs…</p>
+        <button id="jobs-retry" class="api-retry" type="button" hidden>Retry loading vacancies</button>
         <ul id="job-list" class="jobs-results__list"></ul>
         <p id="results-summary" class="jobs-results__summary" role="status" aria-live="polite"></p>
         <div id="jobs-pagination" class="jobs-results__pagination"></div>
+    </section>
+
+    <section id="jobs-route-detail" class="jobs-route-detail" aria-labelledby="route-detail-title" hidden>
+        <a class="jobs-route-detail__back" href="#/jobs">Back to results</a>
+        <p id="route-detail-status" class="api-status" role="status" aria-live="polite" hidden></p>
+        <button id="route-detail-retry" class="api-retry" type="button" hidden>Retry loading role</button>
+        <article id="route-detail-content" class="jobs-route-detail__content" hidden>
+            <p id="route-detail-company" class="jobs-route-detail__company"></p>
+            <h2 id="route-detail-title"></h2>
+            <p id="route-detail-work"></p>
+            <p id="route-detail-location"></p>
+            <p id="route-detail-salary" class="jobs-route-detail__salary"></p>
+            <h3>About the role</h3>
+            <p id="route-detail-description"></p>
+            <h3>Requirements</h3>
+            <ul id="route-detail-requirements" class="jobs-route-detail__requirements"></ul>
+            <div class="jobs-route-detail__actions">
+                <a id="route-detail-apply" href="./apply.html?jobId=1">Apply now</a>
+                <a id="route-detail-full" href="./job-details.html?id=1">Full role details</a>
+            </div>
+        </article>
     </section>
 </main>
 

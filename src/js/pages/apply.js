@@ -1,4 +1,5 @@
 import { ItemService } from '../api/ItemService.js';
+import { AsyncState } from '../components/AsyncState.js';
 import {
     APPLICATION_FIELDS,
     validateApplication,
@@ -145,41 +146,59 @@ export async function initializeApplyPage({
     let isSubmitting = false;
     let isSubmitted = false;
 
+    const retryButton = document.getElementById('apply-role-retry');
+    const viewState = new AsyncState(roleStatus, {
+        region: form,
+        retryButton
+    });
+
     submitButton.disabled = true;
-    roleStatus.hidden = false;
-    roleStatus.textContent = 'Loading role…';
 
     if (!Number.isSafeInteger(jobId) || jobId < 1)
     {
-        roleStatus.textContent = 'Invalid job ID. Open a role from the Jobs page.';
+        viewState.error('Invalid job ID. Open a role from the Jobs page.');
+        if (retryButton) retryButton.hidden = true;
         status.textContent = 'Application is unavailable for this role.';
         return;
     }
 
-    try
+    async function loadRole()
     {
-        const response = await jobService.getById(jobId);
+        submitButton.disabled = true;
+        viewState.loading('Loading role…');
 
-        if (!response || Number(response.id) !== jobId)
+        try
         {
-            throw new Error('The API returned an unexpected job.');
-        }
+            const response = await jobService.getById(jobId);
 
-        job = response;
-        renderJob(job);
-        roleStatus.hidden = true;
-        roleStatus.textContent = '';
-        status.textContent = '';
-        submitButton.disabled = false;
+            if (!response || Number(response.id) !== jobId)
+            {
+                throw new Error('The API returned an unexpected job.');
+            }
+
+            job = response;
+            renderJob(job);
+            viewState.ready();
+            status.textContent = '';
+            submitButton.disabled = false;
+        }
+        catch (error)
+        {
+            job = null;
+            viewState.error(error.response?.status === 404
+                ? 'This job was not found.'
+                : 'Role could not be loaded. Check the API connection.');
+            if (retryButton && error.response?.status === 404) retryButton.hidden = true;
+            status.textContent = 'Application is unavailable until the role loads.';
+        }
     }
-    catch (error)
+
+    if (retryButton)
     {
-        roleStatus.textContent = error.response?.status === 404
-            ? 'This job was not found.'
-            : 'Role could not be loaded. Check that the API is running on port 5174.';
-        status.textContent = 'Application is unavailable until the role loads.';
-        return;
+        retryButton.onclick = () => void loadRole();
     }
+
+    await loadRole();
 
     form.addEventListener('submit', async event =>
     {

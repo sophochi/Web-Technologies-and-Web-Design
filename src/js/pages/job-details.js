@@ -1,4 +1,5 @@
 import { ItemService } from '../api/ItemService.js';
+import { AsyncState } from '../components/AsyncState.js';
 
 const jobsService = new ItemService('jobs');
 
@@ -127,16 +128,24 @@ async function loadJobDetails()
     const requestedId = params.get('id') ?? '1';
     const id = Number(requestedId);
 
+    const retry = document.getElementById('details-retry');
+    const viewState = new AsyncState(status, { region: article, retryButton: retry });
+
+    if (retry)
+    {
+        retry.onclick = () => void loadJobDetails();
+    }
+
     article.hidden = true;
-    status.hidden = false;
 
     if (!Number.isSafeInteger(id) || id < 1)
     {
-        status.textContent = 'Invalid job ID.';
+        viewState.error('Invalid job ID.');
+        if (retry) retry.hidden = true;
         return;
     }
 
-    status.textContent = 'Loading role details…';
+    viewState.loading('Loading role details…');
 
     try
     {
@@ -149,15 +158,15 @@ async function loadJobDetails()
 
         renderJobDetails(job);
         article.hidden = false;
-        status.textContent = '';
-        status.hidden = true;
+        viewState.ready();
     }
     catch (error)
     {
         article.hidden = true;
-        status.textContent = error.response?.status === 404
+        viewState.error(error.response?.status === 404
             ? 'This job was not found.'
-            : 'Role details could not be loaded. Check that json-server is running on port 5174.';
+            : 'Role details could not be loaded. Check the API connection.');
+        if (retry && error.response?.status === 404) retry.hidden = true;
         console.error('JOBLY: failed to load job details', error);
     }
 }
