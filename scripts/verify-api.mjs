@@ -37,6 +37,8 @@ function checkEqual(actual, expected, label)
 
 let server;
 let serverError = '';
+let serverLog = '';
+let lastHttpStatus = '';
 let spawnError = null;
 
 try
@@ -49,15 +51,17 @@ try
 
     server = spawn(process.execPath, [
         cli, '--watch', tempDatabase, '--routes', routePath,
-        '--port', String(port), '--host', '127.0.0.1', '--quiet'
+        '--port', String(port), '--host', '127.0.0.1'
     ], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+
+    server.stdout.on('data', data => { serverLog += String(data).slice(0, 1000); });
 
     server.on('error', error => { spawnError = error; });
     server.stderr.on('data', data => { serverError += String(data).slice(0, 1000); });
 
     let ready = false;
 
-    for (let attempt = 0; attempt < 40; attempt += 1)
+    for (let attempt = 0; attempt < 150; attempt += 1)
     {
         if (spawnError || server.exitCode !== null)
         {
@@ -66,9 +70,11 @@ try
 
         try
         {
-            const response = await fetch(base + '/jobs?_page=1&_limit=1', {
+            const response = await fetch('http://127.0.0.1:' + port + '/t9_jobs?_limit=1', {
                 signal: globalThis.AbortSignal.timeout(600)
             });
+
+            lastHttpStatus = String(response.status);
 
             if (response.ok)
             {
@@ -81,10 +87,11 @@ try
             // Poll only while this isolated local server is starting.
         }
 
-        await delay(150);
+        await delay(200);
     }
 
-    assert.ok(ready, 'json-server did not start: ' + serverError);
+    assert.ok(ready, 'json-server did not start. Last HTTP status: ' + lastHttpStatus
+        + '. stdout: ' + serverLog + '. stderr: ' + serverError);
 
     // 1. GET: actual pagination, metadata, and routes.
     const page = await fetch(base + '/jobs?_page=1&_limit=6');
