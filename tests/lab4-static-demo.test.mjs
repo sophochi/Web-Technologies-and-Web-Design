@@ -66,9 +66,9 @@ test('Public preview preserves 404 behavior for unknown routes and roles', () =>
         error => error.response?.status === 404);
 });
 
-test('Public preview page notice is part of every generated EJS page', async () =>
+test('Public preview does not render a global warning banner', async () =>
 {
     const head = await readFile(new URL('../src/partials/head.ejs', import.meta.url), 'utf8');
-    assert.ok(head.includes('id="public-demo-notice"'));
-    assert.match(head, /Saving likes and applications/);
+    assert.ok(!head.includes('id="public-demo-notice"'));
+    assert.doesNotMatch(head, /Saving likes and applications/);
 });
