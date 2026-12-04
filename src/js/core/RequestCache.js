@@ -46,7 +46,7 @@ export class RequestCache
         {
             const value = await request;
 
-            if (this.versions.get(key) === version && this.ttl > 0)
+            if ((this.versions.get(key) || 0) === version && this.ttl > 0)
             {
                 if (this.values.size >= this.maxEntries)
                 {
