@@ -10,7 +10,7 @@ input, select, textarea {
     border-radius: 10px;
     color: a.$color-wine;
     transition: border-color a.$transition-fast, box-shadow a.$transition-fast;
-    &::placeholder { color: a.$color-graphite; opacity: 1; }
+    &::placeholder { color: a.$color-text-muted; opacity: 1; }
     &:focus-visible { border-color: a.$color-pink; @include a.focus-ring; }
 }
 textarea { resize: vertical; min-height: 155px; }
