@@ -17,28 +17,6 @@ async function staticAdapter(config)
     return getStaticDemoResponse(config, database);
 }
 
-function showPreviewNotice()
-{
-    const notice = document.getElementById('public-demo-notice');
-
-    if (notice)
-    {
-        notice.hidden = false;
-    }
-}
-
-if (isPublicPreview && typeof document !== 'undefined')
-{
-    if (document.readyState === 'loading')
-    {
-        document.addEventListener('DOMContentLoaded', showPreviewNotice, { once: true });
-    }
-    else
-    {
-        showPreviewNotice();
-    }
-}
-
 export const api = axios.create({
     baseURL: configuredBaseUrl?.trim() || '/api/topic9',
     timeout: 10000,
