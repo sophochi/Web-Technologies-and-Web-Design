@@ -14,7 +14,15 @@ app.use(jsonServer.rewriter(routes));
 app.use(jsonServer.bodyParser);
 app.use(jsonServer.router(resolve(root, 'api/db.json')));
 
-app.listen(port, '0.0.0.0', () =>
+// Bind IPv6 and IPv4 on hosts with dual-stack networking (including Codespaces).
+// This also makes ::1 reachable when localhost resolves to IPv6.
+const server = app.listen({ port, host: '::', ipv6Only: false }, () =>
 {
     console.log('JOBLY JSON API listening on port ' + port);
+});
+
+server.on('error', error =>
+{
+    console.error('JOBLY JSON API failed to start:', error);
+    process.exitCode = 1;
 });
