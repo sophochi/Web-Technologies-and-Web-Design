@@ -24,7 +24,9 @@ export default defineConfig(({ command, isPreview }) => ({
         strictPort: true,
         proxy: {
             "/api": {
-                target: "http://localhost:5174",
+                // Use the same IPv6 loopback address as the Codespaces API.
+                // The backend listens in dual-stack mode for IPv4 clients too.
+                target: "http://[::1]:5174",
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/api(?=\/|$)/, "")
             }
