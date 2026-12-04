@@ -3,6 +3,7 @@ import { Buffer } from "node:buffer";
 import { readFile, access } from 'node:fs/promises';
 import { resolve, relative, isAbsolute } from 'node:path';
 import assert from 'node:assert/strict';
+import { parseJobsHash } from '../src/js/core/HashRouter.js';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
@@ -32,9 +33,17 @@ for (const [page, html] of documents) {
             assert(!local.startsWith('..') && !isAbsolute(local), `${page}: unsafe path: ${reference}`);
             await access(file);
             if (url.hash && documents.has(name)) {
-                const id = decodeURIComponent(url.hash.slice(1));
-                const ids = [...documents.get(name).matchAll(/\bid\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]);
-                assert(ids.includes(id), `${page}: missing target ${reference}`);
+                if (name === 'jobs.html' && url.hash.startsWith('#/')) {
+                    assert.notEqual(
+                        parseJobsHash(url.hash).name,
+                        'not-found',
+                        `${page}: unknown hash route ${reference}`
+                    );
+                } else {
+                    const id = decodeURIComponent(url.hash.slice(1));
+                    const ids = [...documents.get(name).matchAll(/\bid\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]);
+                    assert(ids.includes(id), `${page}: missing target ${reference}`);
+                }
             }
         }
     }
