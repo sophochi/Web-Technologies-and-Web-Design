@@ -166,7 +166,11 @@ finally
 {
     if (server)
     {
-        server.kill();
+        // A watcher may ignore a graceful signal and keep CI alive.
+        // Force-stop only the isolated test backend, never the user's server.
+        server.kill('SIGKILL');
+        server.stdout?.destroy();
+        server.stderr?.destroy();
     }
 
     await rm(tempDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
