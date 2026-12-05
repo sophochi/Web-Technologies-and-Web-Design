@@ -1,5 +1,5 @@
-// Exact JOBLY routes. Keep the topic9 API stable across json-server versions.
-// This middleware runs before the generic router and preserves query parameters.
+// Exact JOBLY routes
+// This middleware runs before the generic router and preserves query parameters
 function topic9Routes(req, _res, next)
 {
     const path = req.url.split('?')[0];
