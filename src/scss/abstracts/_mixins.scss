@@ -82,7 +82,7 @@
     border: 0;
 }
 
-// Custom grid mixins required for the 12-point bonus.
+// Custom grid mixins 
 @mixin grid-container($max-width: v.$container, $padding: v.$space-4) {
     @include container($max-width, $padding);
 }
@@ -102,7 +102,7 @@
     }
 }
 
-// Mobile-first layout: 4 / 8 / 12 columns; gutters are real CSS gaps.
+// Mobile-first layout: 4 / 8 / 12 columns; gutters are real CSS gaps
 @mixin responsive-grid($row-gap: v.$space-6) {
     @include grid-row(v.$grid-columns-mobile, v.$gutter-mobile, $row-gap);
     @include tablet {
